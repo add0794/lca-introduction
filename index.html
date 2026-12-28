@@ -9,7 +9,7 @@
 :root{--side:max(5vw,16px,50% - 540px);color-scheme:light dark;--bg:light-dark(#fff,#17130f);--ink:light-dark(#1b1a1e,#f6f1ee);--soft:light-dark(#5b5860,#c0b8b6);--tint:light-dark(#f3f1f4,#25201e);--line:light-dark(#85808a,#8d8583);--red:light-dark(#c8102e,#ff7383);--blue:light-dark(#1546c0,#8fb0ff);--on:light-dark(#fff,#17130f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:96px;scroll-behavior:smooth}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:96px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Avenir Next",Avenir,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-x:clip}
 section,body>footer{padding:clamp(36px,5vw,72px) var(--side)}
 section>*,body>footer>*{max-width:1080px;margin-inline:auto}
@@ -57,15 +57,15 @@ blockquote{margin:0 auto 22px;font-size:18px;line-height:1.45}blockquote footer{
 .edge{border:3px solid var(--ink);border-radius:12px;padding:16px;margin-top:14px}.edge h3{margin:0 0 12px;font-size:18px}.edge ol,.edge ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px}.edge li{margin:0;background:var(--tint);border-radius:8px;padding:12px;font-size:16px;line-height:1.4}.edge li strong{display:block}.edge.out{border:2px dashed var(--soft)}.edge.out li{background:none;padding:0}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px}
 ul{padding-left:20px;margin:0 0 16px}li{margin-bottom:6px}
-.sum{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:12px;align-items:center;text-align:center;margin-block:26px}
-#adds{font-size:18px}#adds p{margin-bottom:8px}#adds+.stu{margin-top:14px}.sum strong{display:block;font-size:clamp(24px,5vw,46px);line-height:1.1}.sum span{font-size:15px}.sum>em{font:700 30px/1 sans-serif}
+.sum{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:4px 12px;align-items:start;text-align:center;margin-block:18px 24px}.sum p{grid-column:1/-1;max-width:none;margin:0;text-align:left}
+#adds{font-size:18px}#adds p{margin-bottom:8px}#adds+.stu{margin-top:14px}.sum div strong{display:block;font-size:clamp(24px,5vw,46px);line-height:1.1}.sum span{display:block;font-size:15px;line-height:1.35;margin-top:4px}.sum>em{font:700 clamp(20px,3.4vw,30px)/1 sans-serif;line-height:calc(clamp(24px,5vw,46px)*1.1)}
 output{color:var(--blue);float:right}
 input[type=range]{width:100%;height:44px;accent-color:var(--blue);margin:0;display:block}
 svg{display:block;width:100%;height:340px}svg text{font-size:14px;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:5px}
 #verdict{font-size:clamp(21px,3vw,28px);line-height:1.25;font-weight:700;min-height:2.5em;margin-bottom:8px}
 fieldset{border:0;padding:0;margin:0 0 26px}legend{font-weight:700;font-size:19px;padding:0}
 #quiz{margin-top:28px;min-height:190px}#quiz .opt{text-align:center}#kinds>div{border:3px solid transparent}#kinds .pick{border-color:var(--blue)}#kinds em{display:block;margin-top:8px;font-style:normal;font-weight:700;color:var(--blue)}#done{margin-top:20px}#result h2{margin-top:0}#result{border:3px solid var(--blue);border-radius:14px;padding:22px;background:var(--bg)}#result p:last-child{margin:0}
-.num{text-align:right;padding-right:0!important;padding-left:10px;white-space:nowrap;font-variant-numeric:tabular-nums}.stage th{padding-top:18px;font-size:18px}.inv{table-layout:fixed;font-size:16px}.inv thead th:first-child{width:23%}.inv thead th:last-child{width:27%}.inv thead .r,.inv thead .b{font-size:18px}.inv b{font-size:20px}.inv small{display:block;font-size:14px;color:var(--soft)}.inv tbody tr:not(.stage) th{font-weight:600}.gap{margin-top:32px}
+.num{text-align:right;padding-right:0!important;padding-left:10px;white-space:nowrap;font-variant-numeric:tabular-nums}.stage th{padding-top:18px;font-size:18px}.inv{table-layout:fixed;font-size:16px}.inv thead th:first-child{width:23%}.inv thead th:last-child{width:27%}.inv thead .r,.inv thead .b{font-size:18px}.inv b{font-size:20px}.inv small{display:block;font-size:14px;color:var(--soft)}.inv tbody tr:not(.stage) th{font-weight:600}.inv .src{display:none;font-weight:400}.gap{margin-top:32px}
 .cards{display:flex;flex-wrap:wrap;gap:12px}.cards>div{flex:1 1 190px;background:var(--tint);border-radius:12px;padding:16px;display:flex;flex-direction:column}.cards p{font-size:16px;line-height:1.4;margin-bottom:10px}.cards .avoid{margin:auto 0 0;padding-top:10px;border-top:1px solid var(--line)}
 .checks{max-width:1080px}.sen{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,5fr);gap:4px 24px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}.sen h2,.sen h3{font-size:19px;margin:0}.sen p{margin:0;font-weight:700}.cmp{display:flex;align-items:center;gap:8px;margin:3px 0}.cmp span{flex:0 0 82px;font-size:16px}.cmp i{height:20px;border-radius:0 4px 4px 0}.cmp strong{white-space:nowrap}#sens{margin-bottom:18px}
 .skip{position:absolute;left:-999px;z-index:3;background:var(--ink);color:var(--bg);padding:12px}.skip:focus{left:8px;top:8px}
@@ -78,9 +78,9 @@ details{border:2px solid var(--line);border-radius:10px;padding:0 16px;margin-bl
 #by{max-width:none;margin:0;padding:0 var(--side) 32px;font-size:15px;color:var(--soft)}#go:has(~.on){padding-block:24px 0}body>footer.on{padding-top:24px}
 details .fact{margin-bottom:16px}
 .you{background:var(--tint);border-radius:12px;padding:12px 16px}
-.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:left;padding:9px 10px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+#amt .note{font-size:13px}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:left;padding:9px 10px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
 @media(max-width:700px){.ic{min-height:0}svg{height:250px}#verdict{min-height:2.5em;margin-bottom:0}}
-@media(max-width:480px){#dots{order:3;flex:1 0 100%}#where{flex:1}.sen{grid-template-columns:minmax(0,1fr)}.tag em{font-size:14px;padding:8px 10px;margin-inline:6px}.sum{gap:6px}.sum span{font-size:13px}table{font-size:13px}.inv{font-size:14px}.inv b{font-size:16px}.inv thead .r,.inv thead .b{font-size:14px}.inv td,.inv th{padding-right:8px;overflow-wrap:break-word}}
+@media(max-width:480px){#dots{order:3;flex:1 0 100%}#where{flex:1}.sen{grid-template-columns:minmax(0,1fr)}.tag em{font-size:14px;padding:8px 10px;margin-inline:6px}.sum{gap:4px 6px}.sum span{font-size:13px}table{font-size:13px}.inv{font-size:14px}.inv b{font-size:16px}.inv thead .r,.inv thead .b{font-size:14px}.inv td,.inv th{padding-right:8px;overflow-wrap:break-word}.wide,#inv tr:not(.stage)>:last-child{display:none}.inv .src{display:block;font-size:13px}#inv thead th:first-child{width:44%}#inv thead th:nth-child(2),#inv thead th:nth-child(3){width:28%}#bagUses thead th:first-child{width:29%}#bagUses thead th:last-child{width:29%}}
 @media print{:root,:root[data-theme]{color-scheme:light}header{position:static!important}.sheet>:not(#sheet){display:none!important}.sheet #sheet{display:block;font-size:11pt;line-height:1.35}#sheet h1{font-size:22pt;margin-bottom:6pt}#sheet h2{font-size:14pt;margin:12pt 0 4pt}#sheet p,#sheet li{margin:0 0 3pt;max-width:none}#sheet table{font-size:10pt}#sheet td{height:30pt}#sheet .warn{border:2pt solid #1b1a1e;padding:6pt}@page{margin:14mm}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -144,7 +144,7 @@ details .fact{margin-bottom:16px}
 <h2 class="gap">The full list</h2>
 <p id="scene" class="big">Reusable swaps some plastic for washing and a trip back.</p>
 <p class="eg">Amounts from the study. We worked out each share</p>
-<table class="inv" id="inv"><thead><tr><th scope="col">For one meal</th><th scope="col" class="r">Single-use</th><th scope="col" class="b">Reusable</th><th scope="col">Where the study got it</th></tr></thead><tbody>
+<table class="inv" id="inv"><thead><tr><th scope="col">For one meal<small class="src">and where the study got it</small></th><th scope="col" class="r">Single-use</th><th scope="col" class="b">Reusable</th><th scope="col">Where the study got it</th></tr></thead><tbody>
 <tr class="stage"><th colspan="4" scope="colgroup">Making</th></tr>
 <tr><th scope="row">Meals per container</th><td><b>1</b></td><td><b>10</b></td><td>Assumed</td></tr>
 <tr><th scope="row">Plastic</th><td><b>59 g</b></td><td><b>26.7 g</b><small>267 g ÷ 10 meals</small></td><td>Published, part from companies</td></tr>
@@ -177,8 +177,8 @@ details .fact{margin-bottom:16px}
 <p><span><strong>CO₂e</strong> puts all greenhouse gases on one scale. It counts gases such as methane by how much they warm the planet, compared with CO₂.</span></p>
 <h2 class="gap">Start with one stage: making the plastic</h2>
 <p class="eg">118 g and 62 g are the study's results. We worked out the 2.00 and 2.32</p>
-<div class="sum"><div><strong>59 g</strong><span>of plastic, single-use container</span></div><em>×</em><div><strong>2.00</strong><span>g CO₂e per gram</span></div><em>=</em><div><strong class="r">118 g</strong><span>CO₂e</span></div></div>
-<div class="sum"><div><strong>26.7 g</strong><span>of plastic, reusable container<br>267 g ÷ 10 meals</span></div><em>×</em><div><strong>2.32</strong><span>g CO₂e per gram</span></div><em>=</em><div><strong class="b">62 g</strong><span>CO₂e</span></div></div>
+<div class="sum"><p><strong>Single-use container</strong></p><div><strong>59 g</strong><span>of plastic</span></div><em>×</em><div><strong>2.00</strong><span>g CO₂e per gram</span></div><em>=</em><div><strong class="r">118 g</strong><span>CO₂e</span></div></div>
+<div class="sum"><p><strong>Reusable container</strong> (267 g ÷ 10 meals)</p><div><strong>26.7 g</strong><span>of plastic</span></div><em>×</em><div><strong>2.32</strong><span>g CO₂e per gram</span></div><em>=</em><div><strong class="b">62 g</strong><span>CO₂e</span></div></div>
 <p><span>The 2.00 and 2.32 are <strong>emission factors</strong>: the carbon that one gram causes. They differ because the reusable container's lid has a rubbery seal, which is a different plastic.</span></p>
 <h2 class="gap">Then do the same for every stage</h2>
 <p><span>Making the plastic is only the first stage. Shaping, delivery, use and end of life each add their own carbon. Recycling and energy recovery take some away.</span></p>
@@ -296,7 +296,7 @@ details .fact{margin-bottom:16px}
 <p><span><strong>With 90% back, reusable ties with plastic and beats paper.</strong> That is a tie on carbon only. Single-use plastic still does better on 11 of the other 12 impacts.</span></p>
 <h2 class="gap">What would make reusable win?</h2>
 <p><span><strong>More returns, or a lighter bag.</strong> The reusable bag weighs almost ten times as much as the thin plastic one, so it needs more uses to make up for it. The reusable container is less than five times heavier than its rival.</span></p>
-<table class="inv" id="bagUses"><thead><tr><th scope="col">Reusable, compared with single-use plastic</th><th scope="col">Uses assumed</th><th scope="col">Uses needed to win</th><th scope="col">Result</th></tr></thead><tbody>
+<table class="inv" id="bagUses"><thead><tr><th scope="col">Reusable<span class="wide">, compared with single-use plastic</span></th><th scope="col">Uses assumed</th><th scope="col">Uses needed to win</th><th scope="col">Result</th></tr></thead><tbody>
 <tr><th scope="row">Takeaway container</th><td><b>10</b></td><td><b>6</b></td><td class="b">Wins, with 4 uses to spare</td></tr>
 <tr><th scope="row">Shipping bag</th><td><b>4</b></td><td><b>11</b></td><td>Needs 7 more uses</td></tr>
 </tbody></table>
@@ -340,7 +340,7 @@ details .fact{margin-bottom:16px}
 <p>Each figure is listed under the step that first uses it. Steps 1, 9 and 10 add no new figures.</p>
 <div class="scroll"><table><thead><tr><th>Value</th><th>Figure</th><th>Where in the report</th></tr></thead><tbody id="amt"></tbody></table></div>
 <p class="note" style="margin-top:18px">Standards: ISO 14040 and ISO 14044 (LCA), <a href="https://www.iso.org/standard/71206.html">ISO 14067</a> (PCF).</p>
-<p class="note">Version 0.40.0</p>
+<p class="note">Version 0.40.1</p>
 </footer>
 <p id="by">Made by <a href="https://www.linkedin.com/in/alexdubro/" target="_blank" rel="noopener">Alex Dubro</a></p>
 <div id="sheet"></div>
@@ -409,7 +409,7 @@ function draw(){
   const s=$('#chart'),W=s.clientWidth||320,H=s.clientHeight||340,L=48,R=12,T=28,B=46,MIN=.5,top=reusable(MIN)*1.08;
   const x=v=>L+(v-MIN)/(1-MIN)*(W-L-R),y=v=>H-B-v/top*(H-T-B),cx=x(breakEven),cy=y(single);
   s.setAttribute('aria-label',`Chart. Single-use stays at ${Math.round(single)} g CO₂e per meal. Reusable falls from ${Math.round(reusable(MIN))} g if half come back to ${Math.round(reusable(.98))} g at 98% returned. Break-even is at ${need} returned.`);
-  s.innerHTML=[0,200,400,600].map(v=>`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" opacity=".35"/><text x="${L-8}" y="${y(v)+5}" text-anchor="end">${v}</text>`).join('')+[.5,.6,.7,.8,.9,1].map(v=>`<text x="${x(v)}" y="${H-B+20}" text-anchor="${v===1?'end':'middle'}">${Math.round(v*100)}%</text>`).join('')+
+  s.innerHTML=[0,200,400,600].map(v=>`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" opacity=".35"/><text x="${L-8}" y="${y(v)+5}" text-anchor="end">${v}</text>`).join('')+(W<420?[.5,.7,.9]:[.5,.6,.7,.8,.9,1]).map(v=>`<text x="${x(v)}" y="${H-B+20}" text-anchor="${v===1?'end':'middle'}">${Math.round(v*100)}%</text>`).join('')+
   `<text x="0" y="14">g CO₂e per meal</text><text x="${(L+W-R)/2}" y="${H-4}" text-anchor="middle">Containers returned each time</text>
   <line x1="${L}" x2="${W-R}" y1="${cy}" y2="${cy}" stroke="var(--red)" stroke-width="4"/><line x1="${x(MIN)}" x2="${x(.98)}" y1="${y(reusable(MIN))}" y2="${y(reusable(.98))}" stroke="var(--blue)" stroke-width="4"/>
   <text x="${L+6}" y="${cy-10}" style="fill:var(--red);font-weight:700">Single-use</text>
@@ -473,6 +473,7 @@ const SOURCES=[['scope',[['Goal and audience','What makes each packaging better 
 ['limits',[['Who reviewed it','Tomas Ekvall, adjunct professor at Chalmers University of Technology','Appendix N'],['The authors\' warning about exact numbers','Quoted in the step','Page 100'],['What the reviewer doubted','Summarized in the step','Appendix N']]],
 ['bags',[['Functional unit','One shipment of clothes, up to 21 L, in a Nordic country','Page 7'],['Weight','Single-use plastic 12 g, single-use paper 65 g, reusable plastic 118 g','Table 20'],['Return rate','75%, so 4 uses. Assumed by the authors','Table 21'],['Carbon per shipment',BAGS.map(([n,v])=>`${n}: ${co2(v)}`).join('<br>')+'<br>All in CO₂e, at 75% returned','Tables 14 and 15'],['Carbon if 90% come back',`Reusable: ${co2(BAGS[2][3])} CO₂e. Single-use plastic is lower on every other impact except water scarcity`,'Table 40'],['Break-even for reusable','Against plastic: 11 uses, 90% returned. Against paper: 6 uses, 82% returned','Table 23'],['Other impacts','Single-use plastic is lower than reusable on all 13. Single-use paper is higher than reusable on 8','Tables 14 and 15']]]];
 const num=id=>steps.findIndex(x=>x[0]===id)+1,list=a=>a.length>1?`steps ${a.slice(0,-1).join(', ')} and ${a.at(-1)}`:`step ${a[0]}`;
+$$('#inv tbody tr:not(.stage)').forEach(r=>{const s=document.createElement('small');s.className='src';s.textContent=r.lastElementChild.textContent;r.firstElementChild.append(s)});
 $('#amt').innerHTML=SOURCES.map(([id,rows])=>`<tr class="stage" id="src-${id}"><th colspan="3" scope="colgroup"><a href="#${id}">Step ${num(id)}: ${steps[num(id)-1][1]}</a></th></tr>`+rows.map(([n,f,w,also])=>`<tr><td><strong>${n}</strong>${also?`<br><span class="note">Also in ${list(also.map(num))}</span>`:''}</td><td>${f}</td><td>${w}</td></tr>`).join('')).join('');
 $('#dots').innerHTML=steps.map(([id,t],i)=>`<li><a href="#${id}" title="${t}" aria-label="Step ${i+1}: ${t}"></a></li>`).join('');
 let at=0;
