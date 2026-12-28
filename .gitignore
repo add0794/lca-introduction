@@ -1,0 +1,8 @@
+.DS_Store
+CHANGELOG.md
+*.pptx
+~$*
+.env
+*.pem
+*.crx
+private-names.txt

@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Is reusable really better? (teaching example)</title>
+<meta name="description" content="A teaching example of life cycle assessment comparing reusable and single-use takeaway containers, based on a published Nordic study.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17130f);--ink:light-dark(#1b1a1e,#f6f1ee);--soft:light-dark(#5b5860,#c0b8b6);--tint:light-dark(#f3f1f4,#25201e);--line:light-dark(#85808a,#8d8583);--red:light-dark(#c8102e,#ff7383);--blue:light-dark(#1546c0,#8fb0ff);--on:light-dark(#fff,#17130f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:96px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Avenir Next",Avenir,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-x:clip}
+section,body>footer{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+section>*,body>footer>*{max-width:1080px;margin-inline:auto}
+h1,h2{line-height:1.08;margin-block:0 16px;text-wrap:balance}h1{font-size:clamp(30px,4.6vw,46px)}h2{font-size:22px;line-height:1.25;margin-bottom:8px}
+h3{font-size:20px;line-height:1.25;margin:0 0 6px}
+p{max-width:66ch;margin:0 0 16px}section>p{margin-inline:auto;max-width:1080px}section>p>span{display:block;max-width:66ch}
+a{color:var(--blue)}.phase{font-weight:700;color:var(--red);margin-bottom:6px}
+.r{color:var(--red)}.b{color:var(--blue)}
+header{position:sticky;top:0;z-index:2;border-bottom:1px solid var(--line)}
+main>section,body>footer{display:none}main>section.on,body>footer.on{display:block}
+.ours{margin-block:18px!important}
+.eg{display:inline-block;border:2px solid var(--ink);font-weight:700;font-size:15px;padding:2px 8px;border-radius:6px;margin:0 0 12px}
+#prog{background:var(--bg);display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;padding:8px max(5vw,16px);font-size:15px}#prog>a{padding:6px 0;color:var(--ink)}#prog>a[aria-current]{font-weight:700}#dots{flex:1;display:flex;list-style:none;margin:0;padding:0}#dots li{flex:1;margin:0}#dots a{display:block;padding:12px 2px}#dots a:before{content:"";display:block;height:8px;border-radius:4px;border:1px solid var(--line)}#dots .done:before{background:var(--blue);border-color:var(--blue)}#dots [aria-current]:before{background:var(--ink);border-color:var(--ink)}#dots a:hover:before{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+h1:focus,#quiz legend:focus,#result h2:focus,main:focus{outline:0}#go{padding:0 max(5vw,16px) 48px}#go>div{max-width:1080px;margin:auto;display:flex;justify-content:space-between;gap:12px}#go .back{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.fact{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}.fact div{background:var(--tint);border-radius:12px;padding:16px;font-size:16px;line-height:1.4}.fact strong{display:block;font-size:18px}
+#detail{margin-top:14px}.key1,.key2{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:5px;background:var(--ink)}.key2{background:var(--blue)}.slide{display:block;font-weight:600;margin-bottom:8px}
+.tags{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,3vw,40px);margin-block:22px}
+.tag{--c:#c8102e;font:inherit;text-align:center;border:3px solid var(--c);cursor:pointer;padding:0 0 16px;background:#fff;color:#1b1a1e;overflow:hidden;border-radius:10px;display:flex;flex-direction:column;align-items:center}
+.tag b{color:#fff;background:var(--c);padding:12px 6px;font-size:clamp(18px,2.6vw,22px);width:100%}
+.tag svg{width:min(170px,80%);height:118px;margin:16px auto 6px;fill:none;stroke:var(--c);stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
+.tag span{padding:0 10px 14px;font-size:16px;line-height:1.4}
+.tag em{margin-top:auto;font-style:normal;font-weight:700;border:2px solid #1b1a1e;border-radius:99px;padding:8px 14px;line-height:1.2}
+.tag.re{--c:#1546c0;border-radius:26px}
+.tag:hover em,.tag[aria-pressed=true] em{background:#1b1a1e;color:#fff}
+.tag[aria-pressed=true]{box-shadow:0 0 0 3px var(--bg),0 0 0 7px var(--ink)}.tag[aria-pressed=true]:focus-visible{outline-offset:9px}
+#after{min-height:92px;margin-bottom:16px}#after p{font-weight:600;margin-bottom:10px}
+.stu{display:inline-block;background:var(--ink);color:var(--bg);font-weight:700;font-size:15px;padding:4px 10px;border-radius:6px;margin:0 0 12px}.big{font-size:clamp(21px,3vw,28px);line-height:1.25;font-weight:700}.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}.res{margin-bottom:16px}.res>div{background:var(--tint);border-radius:12px;padding:18px}.res span{display:block;font-size:16px}.res small{display:block;font-size:15px;color:var(--soft);margin-top:6px}.res strong{display:block;font-size:clamp(34px,5vw,48px);line-height:1.15}
+.sub{font-size:26px}#limits details ol{padding-left:22px;margin-block:0 16px}
+.ten{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;margin:12px 0 18px}.ten>div{background:var(--tint);border-radius:12px;padding:18px}.ten p{margin:0 0 8px}.ten .per{margin:0;padding-top:8px;border-top:1px solid var(--line)}
+.pair{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:12px}.pair .opt{text-align:center}.key{background:var(--tint);border-radius:12px;padding:18px;margin-bottom:14px}.key p{margin:0 0 8px;max-width:none}.key p:first-child{font-size:20px;line-height:1.4}.key p:last-child{margin:0}
+.ic{display:grid;grid-template-columns:repeat(5,36px);align-content:end;gap:6px;min-height:62px;margin-bottom:12px}.ic svg{width:36px;height:28px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round}
+.map td,.map thead th{width:39%;font-size:16px}.map th:first-child{width:22%}.map tbody th{font-size:17px}.map td p{margin:0 0 6px;line-height:1.35}.map b{font-size:22px}.map small{display:block;font-size:14px;color:var(--soft)}.map thead .r,.map thead .b{font-size:18px}.map thead small{font-weight:400}#scene{margin-bottom:14px}
+
+
+.flip{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px;margin:12px 0 26px}.flip>div{background:#ffd400;color:#1b1a1e;border-radius:12px;padding:20px;display:flex;flex-direction:column}.flip p{font-size:16px;margin-bottom:12px}
+blockquote{margin:0 auto 22px;font-size:18px;line-height:1.45}blockquote footer{display:block;padding:0;background:none;font-size:15px;font-weight:400;margin-top:8px}
+.next{display:inline-block;background:var(--ink);color:var(--bg);font-weight:700;text-decoration:none;padding:11px 18px;border-radius:10px}.next[hidden]{display:none}
+#limits li small{display:block;font-size:16px;color:var(--soft)}
+#recall,#result5{font-weight:600;margin-bottom:12px}#result5{margin-top:16px}#recall:empty,#result5:empty{display:none}
+.opts{display:grid;gap:10px;margin-block:18px}.three{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.opt{font:inherit;text-align:left;min-height:48px;padding:12px 16px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);cursor:pointer}
+.opt:hover{border-color:var(--ink)}.opt[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:var(--on)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.say{min-height:3.2em;font-weight:600}
+.edge{border:3px solid var(--ink);border-radius:12px;padding:16px;margin-top:14px}.edge h3{margin:0 0 12px;font-size:18px}.edge ol,.edge ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px}.edge li{margin:0;background:var(--tint);border-radius:8px;padding:12px;font-size:16px;line-height:1.4}.edge li strong{display:block}.edge.out{border:2px dashed var(--soft)}.edge.out li{background:none;padding:0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px}
+ul{padding-left:20px;margin:0 0 16px}li{margin-bottom:6px}
+.sum{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:12px;align-items:center;text-align:center;margin-block:26px}
+#adds{font-size:18px}#adds p{margin-bottom:8px}#adds+.stu{margin-top:14px}.sum strong{display:block;font-size:clamp(24px,5vw,46px);line-height:1.1}.sum span{font-size:15px}.sum>em{font:700 30px/1 sans-serif}
+output{color:var(--blue);float:right}
+input[type=range]{width:100%;height:44px;accent-color:var(--blue);margin:0;display:block}
+svg{display:block;width:100%;height:340px}svg text{font-size:14px;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:5px}
+#verdict{font-size:clamp(21px,3vw,28px);line-height:1.25;font-weight:700;min-height:2.5em;margin-bottom:8px}
+fieldset{border:0;padding:0;margin:0 0 26px}legend{font-weight:700;font-size:19px;padding:0}
+#quiz{margin-top:28px;min-height:190px}#quiz .opt{text-align:center}#kinds>div{border:3px solid transparent}#kinds .pick{border-color:var(--blue)}#kinds em{display:block;margin-top:8px;font-style:normal;font-weight:700;color:var(--blue)}#done{margin-top:20px}#result h2{margin-top:0}#result{border:3px solid var(--blue);border-radius:14px;padding:22px;background:var(--bg)}#result p:last-child{margin:0}
+.num{text-align:right;padding-right:0!important;padding-left:10px;white-space:nowrap;font-variant-numeric:tabular-nums}.stage th{padding-top:18px;font-size:18px}.inv{table-layout:fixed;font-size:16px}.inv thead th:first-child{width:23%}.inv thead th:last-child{width:27%}.inv thead .r,.inv thead .b{font-size:18px}.inv b{font-size:20px}.inv small{display:block;font-size:14px;color:var(--soft)}.inv tbody tr:not(.stage) th{font-weight:600}.gap{margin-top:32px}
+.cards{display:flex;flex-wrap:wrap;gap:12px}.cards>div{flex:1 1 190px;background:var(--tint);border-radius:12px;padding:16px;display:flex;flex-direction:column}.cards p{font-size:16px;line-height:1.4;margin-bottom:10px}.cards .avoid{margin:auto 0 0;padding-top:10px;border-top:1px solid var(--line)}
+.checks{max-width:1080px}.sen{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,5fr);gap:4px 24px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}.sen h2,.sen h3{font-size:19px;margin:0}.sen p{margin:0;font-weight:700}.cmp{display:flex;align-items:center;gap:8px;margin:3px 0}.cmp span{flex:0 0 82px;font-size:16px}.cmp i{height:20px;border-radius:0 4px 4px 0}.cmp strong{white-space:nowrap}#sens{margin-bottom:18px}
+.skip{position:absolute;left:-999px;z-index:3;background:var(--ink);color:var(--bg);padding:12px}.skip:focus{left:8px;top:8px}
+button.next{font:inherit;font-weight:700;border:0;cursor:pointer}
+details{border:2px solid var(--line);border-radius:10px;padding:0 16px;margin-block:10px}summary{font-weight:700;padding:12px 0;cursor:pointer}details>:last-child{margin-bottom:16px}
+#recap .say{min-height:1.6em;margin:0}#sheet{display:none}
+.note{font-size:15px;color:var(--soft)}
+#flow{list-style:none;margin:18px 0 0;padding:0;display:flex;align-items:stretch;gap:30px}#flow li{flex:1;margin:0;position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:16px 0;font-size:15px;line-height:1.35;font-weight:600}#flow .do{flex:1.7;background:var(--tint);border-radius:12px;padding:16px 10px;font-weight:400}#flow strong{display:block;font-size:16px;margin-bottom:4px}#flow svg{width:56px;height:56px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}#flow li+li:before{content:"→"/"";position:absolute;left:-30px;width:30px;top:28px;text-align:center;font:700 24px/32px sans-serif}
+@media(max-width:900px){#flow{flex-direction:column;gap:30px;max-width:420px}#flow li,#flow .do{flex:none;flex-direction:row;text-align:left;gap:16px;padding:0 14px}#flow .do{padding:14px}#flow svg{width:48px;height:48px}#flow li+li:before{content:"↓"/"";left:23px;top:-31px}}
+#go:has(~.on){padding-block:24px 0}body>footer.on{padding-top:24px}
+details .fact{margin-bottom:16px}
+.you{background:var(--tint);border-radius:12px;padding:12px 16px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:left;padding:9px 10px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+@media(max-width:700px){.ic{min-height:0}svg{height:250px}#verdict{min-height:2.5em;margin-bottom:0}}
+@media(max-width:480px){#dots{order:3;flex:1 0 100%}#where{flex:1}.sen{grid-template-columns:minmax(0,1fr)}.tag em{font-size:14px;padding:8px 10px;margin-inline:6px}.sum{gap:6px}.sum span{font-size:13px}table{font-size:13px}.inv{font-size:14px}.inv b{font-size:16px}.inv thead .r,.inv thead .b{font-size:14px}.inv td,.inv th{padding-right:8px;overflow-wrap:break-word}}
+@media print{:root,:root[data-theme]{color-scheme:light}header{position:static!important}.sheet>:not(#sheet){display:none!important}.sheet #sheet{display:block;font-size:11pt;line-height:1.35}#sheet h1{font-size:22pt;margin-bottom:6pt}#sheet h2{font-size:14pt;margin:12pt 0 4pt}#sheet p,#sheet li{margin:0 0 3pt;max-width:none}#sheet table{font-size:10pt}#sheet td{height:30pt}#sheet .warn{border:2pt solid #1b1a1e;padding:6pt}@page{margin:14mm}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the lesson</a>
+<header><nav id="prog" aria-label="Lesson steps"><strong id="where">1 of 9: The study</strong><ol id="dots"></ol><a href="#sources">Sources</a></nav>
+</header>
+<main id="main" tabindex="-1">
+<section id="question" class="on">
+<h1>Should you switch to reusable containers?</h1>
+<p class="note">10 steps, about 30 minutes</p>
+<p class="eg">Imaginary restaurant, real study</p>
+<p><span>You run a restaurant that sells takeaway meals. A supplier says reusable containers are better for the planet. But they are heavier, and someone has to collect and wash them.</span></p>
+<h2>What's your gut feeling: which causes less carbon?</h2>
+<div class="tags">
+<button class="tag" data-g="d" aria-pressed="false"><b>Single-use</b><svg viewBox="0 0 170 118" aria-hidden="true"><path d="M22 44h126l-14 58H36z"/><path d="M16 44l10-14h118l10 14z"/></svg><span>Thin and light. Used for one meal, then thrown away.</span><em>Choose this one</em></button>
+<button class="tag re" data-g="r" aria-pressed="false"><b>Reusable</b><svg viewBox="0 0 170 118" aria-hidden="true"><path stroke-width="8" d="M24 46h122l-8 48q-2 12-14 12H46q-12 0-14-12z"/><path stroke-width="8" d="M16 30h138v16H16z"/><path d="M69 80a17 17 0 1 1 7 10M69 80l-7-9M69 80l10-6"/></svg><span>Sturdy plastic, over four times heavier. Returned, washed and used again.</span><em>Choose this one</em></button>
+</div>
+<div id="after"><p id="guess" aria-live="polite">Take a guess before you see the numbers.</p></div>
+<p><span>To find out, you'll use <strong>life cycle assessment (LCA)</strong>. It adds up a product's environmental impacts, from raw material to disposal.</span></p>
+<p><span>The numbers come from <a href="https://pub.norden.org/temanord2024-515/temanord2024-515.pdf">a real 2024 study</a>, paid for by Nordic governments and checked by an outside expert.</span></p>
+</section>
+
+<section id="scope">
+<p class="phase">Phase 1 of 4: Goal and scope</p>
+<h1>First, make the comparison fair</h1>
+<p class="you"><strong>Your restaurant:</strong> you put one of each container on the scale. The reusable one is far heavier. Does it lose?</p>
+<p class="def"><span><strong>Goal and scope:</strong> deciding what to ask and what to count, before you measure anything.</span></p>
+<p><span>One reusable container takes 267 g of plastic, and one single-use container takes 59 g. But the reusable one is used about ten times. So compare ten meals with ten meals.</span></p>
+<div class="ten"><div><div class="ic r" aria-hidden="true"><svg viewBox="0 0 24 18"><path d="M3 6h18l-2 9H5zM2 6l2-3h16l2 3z"/></svg><svg viewBox="0 0 24 18"><path d="M3 6h18l-2 9H5zM2 6l2-3h16l2 3z"/></svg><svg viewBox="0 0 24 18"><path d="M3 6h18l-2 9H5zM2 6l2-3h16l2 3z"/></svg><svg viewBox="0 0 24 18"><path d="M3 6h18l-2 9H5zM2 6l2-3h16l2 3z"/></svg><svg viewBox="0 0 24 18"><path d="M3 6h18l-2 9H5zM2 6l2-3h16l2 3z"/></svg><svg viewBox="0 0 24 18"><path d="M3 6h18l-2 9H5zM2 6l2-3h16l2 3z"/></svg><svg viewBox="0 0 24 18"><path d="M3 6h18l-2 9H5zM2 6l2-3h16l2 3z"/></svg><svg viewBox="0 0 24 18"><path d="M3 6h18l-2 9H5zM2 6l2-3h16l2 3z"/></svg><svg viewBox="0 0 24 18"><path d="M3 6h18l-2 9H5zM2 6l2-3h16l2 3z"/></svg><svg viewBox="0 0 24 18"><path d="M3 6h18l-2 9H5zM2 6l2-3h16l2 3z"/></svg></div><p><strong>10 single-use containers</strong><br>10 × 59 g = 590 g of plastic</p><p class="per"><strong>For one meal:</strong> 59 g of plastic</p></div>
+<div><div class="ic b" aria-hidden="true"><svg viewBox="0 0 24 18"><path stroke-width="2.4" d="M4 7h16l-1 8H5zM2.5 3h19v4h-19z"/></svg></div><p><strong>1 reusable container, washed after each meal</strong><br>1 × 267 g = 267 g of plastic</p><p class="per"><strong>For one meal:</strong> 267 g ÷ 10 meals = about 27 g, plus one wash</p></div></div>
+<p><strong>Reusable uses less than half the plastic.</strong></p>
+<div class="key"><p><strong>Functional unit:</strong> the job both products do. Here, <strong>one meal carried once</strong>. Every number from here on is for one meal.</p>
+<p><strong>Goal:</strong> find out what makes reusable packaging better or worse for the environment. The study was written for the public, companies and authorities in the Nordic countries.</p></div>
+<h2 class="gap">What is counted?</h2>
+<p><span>Next, the study draws a line around what it counts. That line is called the <strong>system boundary</strong>.</span></p>
+<div class="edge"><h3>Inside the boundary: counted</h3><ol><li><strong>1. Making</strong>The plastic and the container</li><li><strong>2. Delivery</strong>The truck from the factory</li><li><strong>3. Use</strong>The customer's trips, rinsing and washing</li><li><strong>4. End of life</strong>Recycling or burning, minus the carbon that saves elsewhere</li></ol></div>
+<div class="edge out"><h3>Outside the boundary: left out</h3><ul><li><strong>The food</strong>It is the same either way</li><li><strong>Second uses</strong>Such as keeping a container for leftovers</li></ul></div>
+<h2 class="gap">Where does the study stop?</h2>
+<p><span>This study follows each container to the end of its life. That is called <strong>cradle-to-grave</strong>. Some studies stop when the product leaves the factory, after stage 1. That is called <strong>cradle-to-gate</strong>.</span></p>
+<p><span><strong>Check this before you compare two studies.</strong> Here, stopping at the factory would leave out delivery, trips, washing and burning.</span></p>
+</section>
+
+<section id="inventory">
+<p class="phase">Phase 2 of 4: Life cycle inventory</p>
+<h1>List everything that goes in and out</h1>
+<p class="you"><strong>Your restaurant:</strong> you start a list with the containers, the deliveries and the dishwasher. What else belongs on it?</p>
+<p class="def"><span><strong>Inventory:</strong> listing every amount that goes in and out. Here, that is for one meal, carried once.</span></p>
+<h2>Follow the chain</h2>
+<p><span>To find every amount, follow the product from step to step. <strong>What comes out of one step goes into the next.</strong> Here is the start of the chain for a container.</span></p>
+<ol id="flow">
+<li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5c7 10 12 17 12 24a12 12 0 0 1-24 0c0-7 5-14 12-24z"/></svg><span>Oil and gas</span></li>
+<li class="do"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 42V23l10 7v-7l10 7v-7l10 7V8h7v34zM13 36h4M22 36h4M31 36h4"/></svg><span><strong>1. Make the plastic</strong>Also in: energy</span></li>
+<li><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="16" cy="16" r="5"/><circle cx="31" cy="14" r="5"/><circle cx="24" cy="26" r="5"/><circle cx="11" cy="31" r="5"/><circle cx="37" cy="29" r="5"/><circle cx="25" cy="39" r="5"/></svg><span>Plastic pellets</span></li>
+<li class="do"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 5h28v9H10zM24 14v5M15 19h18l-2 8H17zM6 26h8l3 9h14l3-9h8v16H6z"/></svg><span><strong>2. Shape the container</strong>Also in: electricity<br>Also out: plastic scraps</span></li>
+<li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 18h32l-4 21H12zM5 11h38v7H5z"/></svg><span>A container</span></li>
+<li class="do"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M3 12h25v23H3zM28 20h9l8 8v7H28z"/><circle cx="12" cy="37" r="4"/><circle cx="36" cy="37" r="4"/></svg><span><strong>3. Deliver it</strong>Also in: truck fuel<br>Also out: exhaust</span></li>
+<li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 21v21h32V21M4 21L9 7h30l5 14zM20 42V29h9v13"/></svg><span>At the restaurant</span></li>
+</ol>
+<h2 class="gap">The full list</h2>
+<p id="scene" class="big">Reusable swaps some plastic for washing and a trip back.</p>
+<p class="eg">Amounts from the study. We worked out each share</p>
+<table class="inv" id="inv"><thead><tr><th scope="col">For one meal</th><th scope="col" class="r">Single-use</th><th scope="col" class="b">Reusable</th><th scope="col">Where the study got it</th></tr></thead><tbody>
+<tr class="stage"><th colspan="4" scope="colgroup">Making</th></tr>
+<tr><th scope="row">Meals per container</th><td><b>1</b></td><td><b>10</b></td><td>Assumed</td></tr>
+<tr><th scope="row">Plastic</th><td><b>59 g</b></td><td><b>26.7 g</b><small>267 g ÷ 10 meals</small></td><td>Published, part from companies</td></tr>
+<tr class="stage"><th colspan="4" scope="colgroup">Delivery</th></tr>
+<tr><th scope="row">Truck, 3,500 km</th><td><b>59 g</b></td><td><b>26.7 g</b></td><td>Assumed</td></tr>
+<tr class="stage"><th colspan="4" scope="colgroup">Use</th></tr>
+<tr><th scope="row">5 km trips</th><td><b>1</b> trip, shared</td><td><b>2</b> trips, shared<small>there and back</small></td><td>Assumed</td></tr>
+<tr><th scope="row">Rinse at home</th><td>None</td><td><b>17 Wh</b><small>and 0.26 L of water</small></td><td>Published, part assumed</td></tr>
+<tr><th scope="row">Restaurant wash</th><td>None</td><td><b>21 Wh</b><small>and 0.04 L of water</small></td><td>Published</td></tr>
+<tr><th scope="row">Dish soap</th><td>None</td><td><b>0.26 g</b></td><td>Published, part assumed</td></tr>
+<tr class="stage"><th colspan="4" scope="colgroup">End of life</th></tr>
+<tr><th scope="row">Recycled</th><td><b>16.3 g</b></td><td><b>7.4 g</b></td><td>Published</td></tr>
+<tr><th scope="row">Burned</th><td><b>42.7 g</b></td><td><b>19.3 g</b></td><td>Published</td></tr>
+<tr><th scope="row">Weight check</th><td>= 59 g</td><td>= 26.7 g</td><td>Adds up</td></tr>
+</tbody></table>
+<p style="margin-top:18px"><span><strong>Only one amount came straight from the companies.</strong> The rest were published or assumed, so an LCA has to test how much they matter. That comes in step 6. <a href="#src-inventory">See each source</a>.</span></p>
+<p class="note"><strong>Shared</strong> means the container only counts for its part of the trip. It fills 0.6% of the trunk.</p>
+<h2 class="gap">Your turn: a T-shirt</h2>
+<p>Three of these belong in a T-shirt's inventory. Can you find them?</p>
+<div class="opts three" id="shirt" role="group" aria-label="T-shirt inventory"></div>
+<p class="say" id="shirtSay" aria-live="polite"></p>
+</section>
+
+<section id="impact">
+<p class="phase">Phase 3 of 4: Life cycle impact assessment</p>
+<h1>Turn amounts into a footprint</h1>
+<p class="you"><strong>Your restaurant:</strong> your list has grams, kilometers and liters. How do you turn it into one number you can compare?</p>
+<p class="def"><span><strong>Impact assessment:</strong> turning those amounts into effects on the environment, such as climate change.</span></p>
+<p><span>For climate change, multiply each amount by the carbon it causes, then add it all up.</span></p>
+<p><span><strong>CO₂e</strong> puts all greenhouse gases on one scale. It counts gases such as methane by how much they warm the planet, compared with CO₂.</span></p>
+<h2 class="gap">Start with one stage: making the plastic</h2>
+<p class="eg">118 g and 62 g are the study's results. We worked out the 2.00 and 2.32</p>
+<div class="sum"><div><strong>59 g</strong><span>of plastic, single-use container</span></div><em>×</em><div><strong>2.00</strong><span>g CO₂e per gram</span></div><em>=</em><div><strong class="r">118 g</strong><span>CO₂e</span></div></div>
+<div class="sum"><div><strong>26.7 g</strong><span>of plastic, reusable container<br>267 g ÷ 10 meals</span></div><em>×</em><div><strong>2.32</strong><span>g CO₂e per gram</span></div><em>=</em><div><strong class="b">62 g</strong><span>CO₂e</span></div></div>
+<p><span>The 2.00 and 2.32 are <strong>emission factors</strong>: the carbon that one gram causes. They differ because the reusable container's lid has a rubbery seal, which is a different plastic.</span></p>
+<h2 class="gap">Then do the same for every stage</h2>
+<p><span>Making the plastic is only the first stage. Shaping, delivery, use and end of life each add their own carbon. Recycling and energy recovery take some away.</span></p>
+<div id="stages"></div>
+<p class="note">In g CO₂e per meal, from Tables 34 and 35 of the report. We joined some rows and rounded.</p>
+<h2 class="gap">Where does the carbon come from?</h2>
+<p><span><strong>Mostly from the plastic: making it, then burning it.</strong> Finding the biggest source is called a <strong>hotspot analysis</strong>. It shows where a change would help most.</span></p>
+<p><span>Reusable causes less at every stage except use, where washing and the trip back add some.</span></p>
+<h2 class="gap">Add them up</h2>
+<div id="adds"></div>
+<p class="stu">The study's published result</p>
+<div class="res"><div><span>Single-use</span><strong class="r">263 g</strong><span>CO₂e per meal</span></div><div><span>Reusable, if 90% come back</span><strong class="b">147 g</strong><span>CO₂e per meal</span></div><div><span>Difference</span><strong>44% less</strong><span>for reusable</span></div></div>
+<p id="result5"></p>
+<h2 class="gap">Carbon is only one impact</h2>
+<p><span>The study checked 13 kinds of impact, called <strong>impact categories</strong>. Reusable did better on 11, but worse on land use and water.</span></p>
+<p class="stu">The study's published result</p>
+<table class="inv" id="cats"><thead><tr><th scope="col">Impact</th><th scope="col">What it means</th><th scope="col">Which did better</th></tr></thead><tbody>
+<tr data-n="1"><th scope="row">Climate</th><td>Warming the planet. This is the carbon footprint</td><td class="b">Reusable</td></tr>
+<tr data-n="4"><th scope="row">Air</th><td>Four impacts: fine dust, smog, acid rain and damage to the ozone layer</td><td class="b">Reusable</td></tr>
+<tr data-n="3"><th scope="row">Nutrient pollution</th><td>Three impacts: too many nutrients in rivers and lakes, in the sea and on land</td><td class="b">Reusable</td></tr>
+<tr data-n="2"><th scope="row">Resources</th><td>Two impacts: using up fossil fuels, and using up metals and minerals</td><td class="b">Reusable</td></tr>
+<tr data-n="1"><th scope="row">Radiation</th><td>Radioactive releases, for example from nuclear power</td><td class="b">Reusable</td></tr>
+<tr data-n="1"><th scope="row">Land use</th><td>Land taken up, and harm to its soil</td><td class="r">Single-use<small>reusable is 27% higher</small></td></tr>
+<tr data-n="1"><th scope="row">Water scarcity</th><td>Using water where it is in short supply</td><td class="r">Single-use<small>reusable is 6% higher</small></td></tr>
+</tbody></table>
+</section>
+
+<section id="interpret">
+<p class="phase">Phase 4 of 4: Interpretation</p>
+<h1>When does reusable win?</h1>
+<p class="you"><strong>Your restaurant:</strong> some customers forget to bring their containers back. How many can you afford to lose?</p>
+<p class="def"><span><strong>Interpretation:</strong> checking what the result depends on before you act on it.</span></p>
+<p class="stu">The study's published result</p>
+<p class="big">Reusable wins if at least 81% of containers come back. That is 6 uses each.</p>
+<p><span>That point is the <strong>break-even</strong>, where both cause the same carbon.</span></p>
+<p><span><strong>Why 6 uses?</strong> If 81% come back each time, 19% are lost. So a container lasts about 100 ÷ 19 = 5.3 meals on average, and the study rounds up to 6.</span></p>
+<h2 class="gap">How wrong can the 90% be?</h2>
+<p><span>The study assumed 90% come back, but nobody measured it. Move the slider to see how far it can fall before single-use wins.</span></p>
+<p><span>Washing and trips cause the same carbon at every meal. Everything else is shared across the meals a container carries.</span></p>
+<p class="eg">The study's numbers. We worked out the points in between</p>
+<div class="opts three" id="try" role="group" aria-label="Cases to try"><button class="opt" data-b="90">90% come back</button><button class="opt" data-b="81">81% come back</button><button class="opt" data-b="70">70% come back</button></div>
+<label class="slide" for="back">Containers returned each time <output id="backO"></output><input type="range" id="back" min="50" max="98" value="90"></label>
+<p id="verdict" aria-live="polite"></p>
+<div id="split"></div>
+<p id="detail"></p>
+<p id="recall"></p>
+<svg id="chart" role="img" aria-label="Footprint per meal against return rate"></svg>
+</section>
+<section id="change">
+<p class="phase">Phase 4 of 4: Interpretation, continued</p>
+<h1>What else could change the winner?</h1>
+<p class="you"><strong>Your restaurant:</strong> the supplier might send a heavier container, or fewer containers might come back. Which should worry you?</p>
+<p><span>A <strong>sensitivity analysis</strong> changes one value at a time to see if the winner changes. Each test below shows the worst case for reusable. The shorter bar wins.</span></p>
+<p class="eg">The study's tests, in g CO₂e per meal. We worked out the 70% one</p>
+<div id="sens"></div>
+<p><span><strong>Only the return rate changes the winner, so measure it first.</strong></span></p>
+<p class="note">The study also tested other ways of traveling and rinsing, but shows those results only as charts. Reusable still caused less carbon in every one.</p>
+</section>
+
+<section id="limits">
+<p class="phase">Phase 4 of 4: Interpretation, continued</p>
+<h1>So, should you switch?</h1>
+<p class="big">On carbon, yes, if enough containers come back.</p>
+<div class="fact"><div><strong>The result</strong>Reusable causes 44% less carbon per meal, if 90% come back.</div><div><strong>What decides it</strong>The return rate. Below 81%, single-use wins.</div><div><strong>What to do</strong>Try it with a few customers and count how many come back. Then decide.</div></div>
+<h2 class="gap">How far can you trust this?</h2>
+<p class="big">Trust what drives the result. Don't rely on the exact numbers.</p>
+<blockquote>The study's own authors say its exact numbers "should not be the primary foundation for decision-making."<footer>LCA on reuse of packaging in the Nordics, page 100</footer></blockquote>
+<h2>Two things the study can't tell you</h2>
+<div class="flip">
+<div><h3>Other materials</h3><p>It compared one plastic container. It can't say if reusable beats paper, foam or aluminum.</p></div>
+<div><h3>Your own product</h3><p>It tested typical containers. Your weights, trips and washing will be different.</p></div>
+</div>
+<h2 class="gap">What you can't say</h2>
+<ul><li>"Reusable containers are 44% better."<small>It leaves out the 90% return rate, and covers only carbon.</small></li><li>"Reusable is always the greener choice."<small>Not below 81% returned.</small></li></ul>
+<details><summary>Five questions to ask of any study</summary>
+<p><span>Our answers show how this study holds up.</span></p>
+<ul class="checks">
+<li><strong>Was it measured?</strong> Partly. The reusable container's weight comes from reuse companies, and the single-use weight from an online product listing. The return rate and distances are assumptions.</li>
+<li><strong>Is it complete?</strong> Mostly. It covers making to disposal, but leaves out second uses, such as keeping a container for leftovers.</li>
+<li><strong>Is everything measured the same way?</strong> Mostly. The factors come from one database, but car trips are shared out by space and van trips by weight. The authors also ask readers to treat the land use and water results with care.</li>
+<li><strong>Is it recent?</strong> Yes. It was published in 2024, though the authors say some of the data behind it could be older.</li>
+<li><strong>Does it match the place and the process?</strong> Partly. It uses averages for the Nordic countries and Europe, not one restaurant. The authors note that many of these containers actually come from Asia.</li></ul></details>
+<h2 class="gap">About the study and this lesson</h2>
+<p class="ours"><span>This is a teaching example. The results are the study's. Where we worked something out ourselves, an outlined label says so. <a href="#own">See the list</a>. <strong>Quote the study, not this page</strong>.</span></p>
+<details><summary>Who paid for it, did it and checked it</summary>
+<div class="fact"><div><strong>Paid for by governments</strong>The Nordic Council of Ministers, with authorities from four countries overseeing it</div><div><strong>Done by consultants</strong>Ramboll, using the international LCA standards</div><div><strong>Checked by an expert</strong>One LCA professor with over 30 years of experience</div></div>
+<p><span><strong>What did the reviewer doubt?</strong> The outside expert called the methods adequate and the conclusions sound, but found it hard to see how the results were produced. ISO 14044 asks for a panel, not one reviewer, when a comparison like this is made public.</span></p>
+</details>
+<details><summary>What they did, step by step</summary>
+<ol>
+<li><strong>Asked a question.</strong> When is reusable packaging better for the environment than single-use?</li>
+<li><strong>Chose what to compare.</strong> Takeaway containers, and bags for shipping clothes. This lesson follows the containers, then looks at the bags in step 8.</li>
+<li><strong>Collected data.</strong> They sent a questionnaire to reuse companies such as Kleenhub and Kamupak, then filled the gaps with published sources and a life cycle database.</li>
+<li><strong>Followed each container through its whole life.</strong> Making, delivery, use, washing, then recycling or burning.</li>
+<li><strong>Calculated 13 kinds of impact.</strong> Climate change is one. Water and land use are others.</li>
+<li><strong>Tested their assumptions.</strong> They changed weights, travel, washing and waste treatment to see if the answer held.</li></ol>
+</details>
+<details id="own"><summary>What we changed and worked out ourselves</summary>
+<ul><li><strong>The restaurant.</strong> You, your restaurant, your customers and the supplier are imaginary in every step.</li><li><strong>Stages.</strong> We joined some of the study's rows and rounded its numbers. We also grouped its 13 impacts, described them in our own words, and simplified the chain in step 3.</li><li><strong>Return rates other than 90% and 81%.</strong> Our method gives the same break-even as the study, 81%.</li><li><strong>The emission factors in step 4.</strong> 118 g ÷ 59 g = 2.00, and 61.9 g ÷ 26.7 g = 2.32. The study doesn't say why they differ. We point to the rubbery seal, because its materials list counts it as a different plastic.</li><li><strong>The reusable container's weight.</strong> The report gives both 226 g and 267 g. We use 267 g, because its parts add up to that and the published results fit it.</li><li><strong>The restaurant wash.</strong> The report's main table lists its electricity per container, but its appendix lists it per kilogram. We show it per kilogram, which fits the water and soap figures.</li></ul>
+<p class="note">This is an adaptation of an original work by the Nordic Council of Ministers. Responsibility for the views and opinions expressed in the adaptation rests solely with its author(s). The views and opinions in this adaptation have not been approved by the Nordic Council of Ministers. The original is licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+</details>
+</section>
+
+<section id="bags">
+<p class="phase">A second example</p>
+<h1>Same question, different answer</h1>
+<p><span>The same study also compared bags for shipping clothes to online shoppers. The functional unit is <strong>one shipment of clothes</strong>. The study assumes 75% of the reusable bags come back, so each is used 4 times.</span></p>
+<h2>Which bag causes the least carbon?</h2>
+<div class="opts three" id="bagGuess" role="group" aria-label="Guess the bag"></div>
+<p class="say" id="bagSay" aria-live="polite">Take a guess to see the result.</p>
+<div id="bagOut" hidden>
+<p class="stu">The study's published result</p>
+<div id="bagBars"></div>
+<p class="note">In g CO₂e per shipment. The study tested both return rates.</p>
+<p><span><strong>With 90% back, reusable ties with plastic and beats paper.</strong> That is a tie on carbon only. Single-use plastic still does better on 11 of the other 12 impacts.</span></p>
+<h2 class="gap">What would make reusable win?</h2>
+<p><span><strong>More returns, or a lighter bag.</strong> The reusable bag weighs almost ten times as much as the thin plastic one, so it needs more uses to make up for it. The reusable container is less than five times heavier than its rival.</span></p>
+<table class="inv" id="bagUses"><thead><tr><th scope="col">Reusable, compared with single-use plastic</th><th scope="col">Uses assumed</th><th scope="col">Uses needed to win</th><th scope="col">Result</th></tr></thead><tbody>
+<tr><th scope="row">Takeaway container</th><td><b>10</b></td><td><b>6</b></td><td class="b">Wins, with 4 uses to spare</td></tr>
+<tr><th scope="row">Shipping bag</th><td><b>4</b></td><td><b>11</b></td><td>Needs 7 more uses</td></tr>
+</tbody></table>
+<p style="margin-top:18px"><span><strong>The 4 uses are an assumption, not a measurement.</strong> To reach 11 uses, just over 90% of the bags would have to come back.</span></p>
+<h2 class="gap">What about paper?</h2>
+<p><span><strong>Even at 4 uses, reusable beats paper on 8 of the 13 impacts</strong>, including land use. Paper does better on the other 5, including carbon.</span></p>
+<div class="key"><p><strong>Reusable wins when it's reused enough.</strong> On carbon, the container needs 6 uses. The bag needs 11.</p></div>
+<p class="note">This is a short summary. The study followed the bags through the same four phases. <a href="#src-bags">See each source</a>.</p>
+</div>
+</section>
+
+<section id="check">
+<h1>Did it stick?</h1>
+<p>Five quick questions before you think about your own product.</p>
+<div id="recap"></div>
+</section>
+
+<section id="yours">
+<h1>What does your product need?</h1>
+<p><span>You've seen how it works for a restaurant. Now think about your own product. Up to six short questions lead to one of these answers.</span></p>
+<div class="fact" id="kinds"><div data-k="Neither yet"><strong>Neither yet</strong>Get your decision, data or design ready first.</div><div data-k="PCF"><strong>PCF</strong>Product carbon footprint. Carbon only.</div><div data-k="Full LCA"><strong>Full LCA</strong>Several impacts, such as water and land use.</div></div>
+<div id="quiz"></div>
+<div id="done" hidden>
+<div id="result"></div>
+<details id="collect"><summary>How to collect your data</summary>
+<p><span>This works for any product. Go stage by stage. If a stage doesn't apply, write down why.</span></p>
+<div class="cards" id="cards"></div>
+</details>
+<p style="margin-top:22px">Take it with you: the four phases, a blank data checklist and your result on one page. Print it, or choose "Save as PDF".</p>
+<p><button class="next" id="print" type="button">Print or save one page</button></p>
+</div>
+<p><button class="opt" id="undo" type="button" hidden>Previous question</button> <button class="opt" id="again" type="button" hidden>Start over</button></p>
+</section>
+
+</main>
+<nav id="go" aria-label="Next and back"><div><a class="next back" id="prev" href="#question">Back</a><a class="next" id="fwd" href="#scope">Next: a fair comparison</a></div></nav>
+<footer id="sources">
+<h1>Sources</h1>
+<p>Klement, Kuri, Fraenkel, Tasala Gradin, Kirkeby, Vasquez-Pettersen, Gilleberg, Rännäli and Ekvall (2024). <a href="https://pub.norden.org/temanord2024-515/temanord2024-515.pdf"><em>LCA on reuse of packaging in the Nordics</em></a>. TemaNord 2024:515, Nordic Council of Ministers. <a href="http://dx.doi.org/10.6027/temanord2024-515">doi:10.6027/temanord2024-515</a>. Licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<h2 style="font-size:24px">The study's amounts and results, step by step</h2>
+<p>Each figure is listed under the step that first uses it. Steps 1, 9 and 10 add no new figures.</p>
+<div class="scroll"><table><thead><tr><th>Value</th><th>Figure</th><th>Where in the report</th></tr></thead><tbody id="amt"></tbody></table></div>
+<p class="note" style="margin-top:18px">Standards: ISO 14040 and ISO 14044 (LCA), <a href="https://www.iso.org/standard/71206.html">ISO 14067</a> (PCF).</p>
+<p class="note">Version 0.39.3</p>
+</footer>
+<div id="sheet"></div>
+
+<script id="model">
+// All results in grams CO2e per meal, from TemaNord 2024:515, climate change (total).
+// Tables 34 and 35: [stage, single-use, reusable at 90% returned].
+const STAGES=[['Making the plastic',118,61.9],['Shaping the container',38.1,24.1],['Delivery',21.3,9.63],['Use: trips and washing',6.93,17],['Burning and recycling',109+5.02,49.2+2.27],['Saved by recycling and energy recovery',-13.8-21.5,-7.65-9.71]];
+const STUDY={single:263,reusable:147,less:44,back:81,uses:6};
+// Table 39, the worst case for reusable in each test: [name, single-use, reusable].
+const TESTS=[['Reusable is 10% heavier',263,160],['Single-use is 10% lighter',238,147],['All of it is recycled',153,93.2]];
+// Shipping bags, Tables 14, 15, 20, 21, 23 and 40: [name, g CO2e per shipment at 75% returned, weight in g, g CO2e at 90% returned].
+const BAGS=[['Plastic',61.8,12,61.8],['Paper',100,65,100],['Reusable',134,118,62.6]],BAG={uses:4,need:11,back:90};
+const sum=(list,f)=>list.reduce((s,x)=>s+f(x),0);
+const single=sum(STAGES,x=>x[1]),every=STAGES[3][2],shared=(sum(STAGES,x=>x[2])-every)/.1;
+// Use happens at every meal. Everything else is shared across the meals one container carries.
+const reusable=back=>every+shared*(1-back),diff=back=>reusable(back)/single-1; // diff: -.5 means 50% less
+const breakEven=1-(single-every)/shared;
+const meals=b=>+(1/(1-b)).toFixed(1)+' meals',usesAt=back=>Math.ceil(1/(1-back)-1e-9);
+const sensitivity=()=>[["The study's result, with 90% back",single,reusable(.9)],...TESTS,["Only 70% come back",single,reusable(.7)]];
+// Amounts for one meal, from the study's Tables 5, 11 and 17 and Appendix G.
+const A={single:59,reuse:267,truck:3500,shop:5,car:.62,van:.05,trunk:1.25/200,recycled:.2763,washWh:20.6,washWater:38,soap:(.34+.19)/3+.08};
+function advise(a){
+  const full=a.asked==='lca'||a.claim==='yes'||a.impacts==='many',kind=full?'full LCA':'PCF',rules=' Ask which rules they want you to follow.';
+  if(a.asked==='no'&&a.decision==='no')return{pick:'Neither yet',why:'Start with the decision you want the numbers to support. Without one, a study is hard to scope and easy to ignore.'};
+  if(a.data==='no')return{pick:'Neither yet',why:`Gather your materials, weights and suppliers first. After that, a ${kind} looks like the right fit.`};
+  if(a.design==='no')return{pick:'Neither yet',why:`Do a rough estimate to compare design options now. Save the ${kind} for when the design settles.`};
+  if(a.asked==='lca')return{pick:'Full LCA',why:'You have been asked for one, and a carbon-only study would not be enough.'+rules};
+  if(full)return{pick:'Full LCA',why:a.claim==='yes'?'A public claim that you beat a competitor needs more than carbon. ISO 14044 also asks for a review by an independent panel.':'You care about more than climate, so a carbon-only study would miss what you need.'};
+  if(a.asked==='pcf')return{pick:'PCF',why:'You have been asked for one, and you have enough to start.'+rules};
+  return{pick:'PCF',why:'Your question is about carbon, and you have enough to start. It is narrower than a full LCA, and you can add other impacts later.'};
+}
+const ASK={asked:['no','pcf','lca'],decision:['yes','no'],impacts:['carbon','many'],claim:['yes','no'],data:['yes','no'],design:['yes','no']};
+const fill=a=>Object.keys(ASK).filter(k=>!a[k]).reduce((all,k)=>all.flatMap(x=>ASK[k].map(v=>({...x,[k]:v}))),[a]);
+// The unanswered questions that could still change the advice. With none left, the advice is settled.
+const undecided=a=>Object.keys(ASK).filter(k=>!a[k]&&fill(a).some(x=>ASK[k].some(v=>advise({...x,[k]:v}).why!==advise(x).why)));
+const settled=a=>undecided(a).length?null:advise(fill(a)[0]);
+</script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],g=x=>x.toFixed(x<10?1:0)+' g';
+const press=(list,el)=>list.forEach(b=>b.setAttribute('aria-pressed',b===el));
+let guess='';
+$$('.tag').forEach(b=>b.onclick=()=>{press($$('.tag'),b);$$('.tag em').forEach(e=>e.textContent=e.parentNode===b?'Your guess':'Choose this one');guess=b.dataset.g;$('#guess').textContent=guess==='r'?"Many people would say so. But it takes over four times as much plastic to make. Let's see if it earns that back.":"It does use far less plastic. But you need a new one for every meal. Let's see how that adds up.";$('#result5').textContent=guess==='r'?'You guessed reusable. In this study, that was right, if 90% come back.':'You guessed single-use. In this study, reusable caused less carbon, if 90% come back.';draw()});
+
+const collect=[['Materials','The weight of each material.','Weigh 10 finished products and average them. Ask the maker for a list of materials.','forgetting the packaging.'],
+['Making','Energy and material for one batch.','Meter readings, divided by the good products made.','leaving out rejects and scrap.'],
+['Delivery','Weight, distance and vehicle.','Shipping records.','leaving out the return trip.'],
+['Use','What it needs while in use, such as electricity, water or washing, and how many times it is used.','A meter reading, a customer survey, or return records if it is reusable.','guessing how long it lasts or how often it is used.'],
+['End of life','Where thrown-away products go.','The waste contractor.','assuming recyclable means recycled.']];
+$('#cards').innerHTML=collect.map(c=>`<div><h3>${c[0]}</h3><p><strong>Collect:</strong> ${c[1]}</p><p><strong>From:</strong> ${c[2]}</p><p class="avoid"><strong>Avoid:</strong> ${c[3]}</p></div>`).join('');
+const co2=v=>(v<0?'−':'')+Math.round(Math.abs(v))+' g';
+const bar=(k,v,most,c)=>`<div class="cmp"><span>${k}</span><i style="width:calc((100% - 150px)*${(Math.abs(v)/most).toFixed(3)});${v<0?'border:2px dashed '+c:'background:'+c}"></i><strong>${co2(v)}</strong></div>`,pair=(s,r,most)=>bar('Single-use',s,most,'var(--red)')+bar('Reusable',r,most,'var(--blue)');
+$('#stages').innerHTML=STAGES.map(([n,s,r])=>`<div class="sen"><h3>${n}</h3><div>${pair(s,r,STAGES[0][1])}</div></div>`).join('');
+$('#adds').innerHTML=[['Single-use',1,'r'],['Reusable',2,'b']].map(([n,k,c])=>`<p><strong class="${c}">${n}:</strong> ${STAGES.map((x,i)=>(i?x[k]<0?' − ':' + ':'')+Math.round(Math.abs(x[k]))).join('')} = <strong>${k===1?STUDY.single:STUDY.reusable} g</strong></p>`).join('');
+{const all=sensitivity(),most=Math.max(...all.flatMap(x=>x.slice(1)));
+$('#sens').innerHTML=all.map(([n,s,r])=>`<div class="sen"><div><h2>${n}</h2><p class="${r<s?'b':'r'}">${r<s?'Reusable':'Single-use'} wins</p></div><div>${pair(s,r,most)}</div></div>`).join('')}
+function draw(){
+  const back=$('#back').value/100,r=reusable(back),gap=Math.round(Math.abs(diff(back))*100),need=Math.round(breakEven*100)+'%';
+  $('#backO').textContent=$('#back').value+'%';
+  $('#verdict').textContent=gap<1?'Break-even. Both cause about the same carbon.':r<single?`Reusable wins, with ${gap}% less carbon per meal.`:`Single-use wins. Reusable causes ${gap}% more carbon per meal.`;
+  $$('#try .opt').forEach(b=>b.setAttribute('aria-pressed',b.dataset.b===$('#back').value));
+  $('#recall').textContent=guess&&`You guessed ${guess==='r'?'reusable':'single-use'}. At this return rate, ${gap<1?'it\'s too close to call':(guess==='r')===(r<single)?'you\'d be right':'you\'d be wrong'}.`;
+  $('#split').innerHTML=pair(single,r,reusable(.5)).replace(/background:var\(--blue\)/,`background:linear-gradient(90deg,var(--ink) ${every/r*100}%,var(--blue) 0)`);
+  $('#detail').innerHTML=`At ${$('#back').value}% returned, a container carries about ${meals(back)}. For each meal, that is <b class="key1"></b>${every} g for washing and trips, plus <b class="key2"></b>${Math.round(r)-every} g for its share of everything else.`;
+  const s=$('#chart'),W=s.clientWidth||320,H=s.clientHeight||340,L=48,R=12,T=28,B=46,MIN=.5,top=reusable(MIN)*1.08;
+  const x=v=>L+(v-MIN)/(1-MIN)*(W-L-R),y=v=>H-B-v/top*(H-T-B),cx=x(breakEven),cy=y(single);
+  s.setAttribute('aria-label',`Chart. Single-use stays at ${Math.round(single)} g CO₂e per meal. Reusable falls from ${Math.round(reusable(MIN))} g if half come back to ${Math.round(reusable(.98))} g at 98% returned. Break-even is at ${need} returned.`);
+  s.innerHTML=[0,200,400,600].map(v=>`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" opacity=".35"/><text x="${L-8}" y="${y(v)+5}" text-anchor="end">${v}</text>`).join('')+[.5,.6,.7,.8,.9,1].map(v=>`<text x="${x(v)}" y="${H-B+20}" text-anchor="${v===1?'end':'middle'}">${Math.round(v*100)}%</text>`).join('')+
+  `<text x="0" y="14">g CO₂e per meal</text><text x="${(L+W-R)/2}" y="${H-4}" text-anchor="middle">Containers returned each time</text>
+  <line x1="${L}" x2="${W-R}" y1="${cy}" y2="${cy}" stroke="var(--red)" stroke-width="4"/><line x1="${x(MIN)}" x2="${x(.98)}" y1="${y(reusable(MIN))}" y2="${y(reusable(.98))}" stroke="var(--blue)" stroke-width="4"/>
+  <text x="${L+6}" y="${cy-10}" style="fill:var(--red);font-weight:700">Single-use</text>
+  <text x="${x(.6)+10}" y="${y(reusable(.6))-6}" style="fill:var(--blue);font-weight:700">Reusable</text>
+  <circle cx="${x(back)}" cy="${y(r)}" r="8" fill="var(--blue)" stroke="var(--bg)" stroke-width="3"/>
+  <line x1="${cx}" x2="${cx}" y1="${cy-30}" y2="${cy}" stroke="var(--ink)" stroke-width="2"/><circle cx="${cx}" cy="${cy}" r="5" fill="var(--ink)"/><text x="${Math.min(cx-2,W-R-120)}" y="${cy-36}" style="font-weight:700">Break-even: ${need}</text>`;
+}
+$('#back').addEventListener('input',draw);
+$$('#try .opt').forEach(b=>b.onclick=()=>{$('#back').value=b.dataset.b;draw()});
+new ResizeObserver(draw).observe($('#chart'));draw();
+
+const shirt=[['Its price',0,'Price is not something that goes in or out. An inventory counts materials, energy, transport and waste.'],['Water to grow the cotton',1,'It goes in, long before the T-shirt is made.'],['Its carbon footprint',0,'That is a result. It comes in the next phase, once you have the amounts.'],['Electricity to wash it',1,'It goes in during use, and it is easy to forget.'],['The worn-out T-shirt',1,'It comes out at the end, as waste or for recycling.']],found=new Set;
+$('#shirt').innerHTML=shirt.map(([t],i)=>`<button class="opt" type="button" aria-pressed="false" data-i="${i}">${t}</button>`).join('');
+$$('#shirt .opt').forEach(b=>b.onclick=()=>{const [t,ok,why]=shirt[b.dataset.i];press($$('#shirt .opt'),b);b.textContent=`${ok?'✓':'✗'} ${t}`;if(ok)found.add(t);$('#shirtSay').textContent=`${ok?'Yes':'No'}. ${why} ${found.size===3?'You found all three.':`${found.size} of 3 found.`}`});
+
+
+$('#bagGuess').innerHTML=['Single-use plastic','Single-use paper','Reusable plastic'].map((t,i)=>`<button class="opt" type="button" aria-pressed="false" data-i="${i}">${t}</button>`).join('');
+$('#bagBars').innerHTML=[['75% come back','4 uses each',1],['90% come back','10 uses each',3]].map(([h,u,k])=>`<div class="sen"><div><h3>${h}</h3><p>${u}</p></div><div>${BAGS.map((b,i)=>bar(b[0],b[k],BAGS[2][1],['var(--red)','var(--ink)','var(--blue)'][i])).join('')}</div></div>`).join('');
+$$('#bagGuess .opt').forEach(b=>b.onclick=()=>{press($$('#bagGuess .opt'),b);$('#bagOut').hidden=false;$('#bagSay').textContent=['Right, at 75% returned. But look what happens at 90%.','Not quite. Paper comes second at 75% returned. Look what happens at 90%.','Not at 75% returned. But look what happens at 90%.'][b.dataset.i]});
+
+const qs=[['asked','Has a customer or a rule asked for a specific kind of study?',[['no','No'],['pcf','Yes, a carbon footprint'],['lca','Yes, a full LCA or an EPD']],"An EPD (environmental product declaration) is a published summary of a full LCA. If you're not sure, choose No."],
+['decision','Will someone use the result to make a decision?',[['yes','Yes'],['no','Not yet']]],
+['impacts','Which impacts do you need to know about?',[['carbon','Mainly carbon'],['many','Several, such as water or toxicity']]],
+['claim','Will you publicly claim to be better than a competing product?',[['yes','Yes'],['no','No']]],
+['data','Do you know your materials, weights and suppliers?',[['yes','Yes, or mostly'],['no','No']]],
+['design','Is the product design settled?',[['yes','Yes'],['no','Still changing']]]];
+const ans={},asked=[];
+const show=()=>{const a=settled(ans),todo=undecided(ans);
+$('#quiz').hidden=!!a;$('#done').hidden=!a;$('#undo').hidden=$('#again').hidden=!asked.length;
+$$('#kinds>div').forEach(d=>{const yes=!!a&&d.dataset.k===a.pick;d.classList.toggle('pick',yes);d.querySelector('em')?.remove();if(yes)d.insertAdjacentHTML('beforeend','<em>✓ Your next step</em>')});
+if(!a){const [k,q,o,tip]=qs.find(x=>x[0]===todo[0]);
+$('#quiz').innerHTML=`<p class="note">Question ${asked.length+1} of up to ${asked.length+todo.length}</p><fieldset><legend tabindex="-1">${q}</legend>${tip?`<p class="note">${tip}</p>`:''}<div class="opts ${o.length>2?'three':'pair'}">${o.map(([v,t])=>`<button type="button" class="opt" data-k="${k}" data-v="${v}">${t}</button>`).join('')}</div></fieldset>`;
+$$('#quiz .opt').forEach(b=>b.onclick=()=>{ans[k]=b.dataset.v;asked.push(k);show();$(settled(ans)?'#result h2':'#quiz legend').focus()});return}
+const steps={'PCF':['Write down your functional unit.','List your life stages and collect the amounts, using the <a href="#collect">collection checklist</a>.','Follow ISO 14067, the standard for product carbon footprints.'],'Full LCA':['Write down your goal, audience and functional unit.','Collect the amounts, using the <a href="#collect">collection checklist</a>.','Follow ISO 14040 and ISO 14044, and bring in an LCA specialist.'],'Neither yet':['Name the decision and who makes it.','Start collecting amounts, using the <a href="#collect">collection checklist</a>.','Come back to these questions when something changes.']}[a.pick];
+$('#result').innerHTML=`<h2 tabindex="-1">Your next step: ${a.pick}</h2><p>${a.why}</p><ol>${steps.map(x=>`<li>${x}</li>`).join('')}</ol><p class="note">A starting point for a conversation, not professional advice.</p>`};
+const back=n=>{asked.splice(-n).forEach(k=>delete ans[k]);show();$('#quiz legend').focus()};$('#undo').onclick=()=>back(1);$('#again').onclick=()=>back(asked.length);show();
+
+const recap=[['You weigh your product and read the electricity meter. Which phase is that?',3,'inventory',[['Goal and scope',0,'That phase sets the question and what to count, before you measure.'],['Inventory',1,'The inventory lists amounts, before any carbon is worked out.'],['Impact assessment',0,'That phase turns the amounts into impacts, once you have them.'],['Interpretation',0,'That phase checks what the result depends on, at the end.']]],
+['A paper bag is used once and a cotton bag 100 times. What is a fair comparison?',2,'scope',[['One bag of each',0,'That ignores the 100 uses.'],['The same weight of each',0,'Nobody needs a kilogram of bag. Compare the job.'],['Carrying shopping 100 times with each',1,'Both do the same job. That is the functional unit.']]],
+['A product has a low carbon footprint. What does that say about its water use?',4,'impact',[['It must be low too',0,'In this study, reusable caused less carbon but did worse on water scarcity.'],['Nothing. Water is a separate impact',1,'A carbon footprint covers one impact category. Water needs its own result.'],['It must be high',0,'One does not predict the other. You have to check each impact.']]],
+['A supplier says its reusable cup causes 44% less carbon. What do you ask first?',7,'limits',[['Is it recyclable?',0,'Useful, but it does not tell you what the 44% means.'],['Less than what, and how many times is it used?',1,'The number means nothing without the comparison and the assumed uses.'],['Which software did you use?',0,'That matters far less than what was compared and assumed.']]],
+['A reusable bag is used 4 times, but needs 11 uses to beat single-use. What would help most?',8,'bags',[['Tell customers it is reusable',0,'Being reusable is not enough. It has to be reused.'],['Get more bags returned',1,'More returns mean more uses, and more uses share out the carbon from making it.'],['Make the bag heavier so it lasts longer',0,'A heavier bag causes more carbon to make, so it would need even more uses.']]]];
+$('#recap').innerHTML=recap.map(([q,,,o],i)=>`<fieldset><legend>${q}</legend><div class="opts three">${o.map((x,j)=>`<button type="button" class="opt" aria-pressed="false" data-q="${i}" data-o="${j}">${x[0]}</button>`).join('')}</div><p class="say" aria-live="polite"></p></fieldset>`).join('');
+$$('#recap .opt').forEach(b=>b.onclick=()=>{const f=b.closest('fieldset');press([...f.querySelectorAll('.opt')],b);const [,n,id,o]=recap[b.dataset.q],[,ok,why]=o[b.dataset.o];f.querySelector('.say').innerHTML=`<span aria-hidden="true">${ok?'✓':'✗'}</span> ${ok?'Right':'Not quite'}. ${why}${ok?'':` <a href="#${id}">See step ${n}</a>`}`});
+const sheet=()=>{const a=settled(ans);
+$('#sheet').innerHTML=`<h1>Life cycle assessment on one page</h1><p class="warn">From a teaching example. Your product needs its own data.</p>
+<h2>The four phases</h2><ol><li><strong>Goal and scope:</strong> deciding what to ask and what to count, before you measure anything. Pick one fair unit of comparison.</li><li><strong>Inventory:</strong> listing every amount that goes in and out, for that unit.</li><li><strong>Impact assessment:</strong> turning those amounts into effects on the environment. Multiply each amount by its factor, then add it up.</li><li><strong>Interpretation:</strong> checking what the result depends on before you act on it.</li></ol>
+<h2>Data to collect</h2><table><thead><tr><th>Stage</th><th>Collect</th><th>From</th><th style="width:32%">Your data</th></tr></thead><tbody>${collect.map(c=>`<tr><td><strong>${c[0]}</strong></td><td>${c[1]}</td><td>${c[2]}</td><td></td></tr>`).join('')}</tbody></table>
+<h2>Before you trust it</h2><p>Was it measured? Is it complete? Do all factors cover the same steps? Is it recent, and from the right place and process?</p>
+<h2>Suggested next step</h2><p>${a?`<strong>${a.pick}.</strong> ${a.why}`:'Answer the questions on the page to get a suggestion.'}</p>`;document.body.classList.add('sheet')};
+$('#print').onclick=()=>{sheet();window.print()};addEventListener('afterprint',()=>document.body.classList.remove('sheet'));
+new ResizeObserver(()=>document.documentElement.style.scrollPaddingTop=$('header').offsetHeight+'px').observe($('header'));
+// One step per screen. The address decides which step shows, so the browser's Back button works.
+const steps=[['question','Your restaurant'],['scope','A fair comparison'],['inventory','What goes in'],['impact','The footprint'],['interpret','What if?'],['change','What else?'],['limits','Conclusion'],['bags','Shipping bags'],['check','Quick check'],['yours','Your product']];
+// The study's figures, grouped by the step that first shows them: [step, [[value, figure, where in the report, other steps that use it]]].
+const SOURCES=[['scope',[['Goal and audience','What makes each packaging better or worse; for the public, companies and authorities','Page 33'],['Functional unit','One 1.25 L restaurant meal, one use, in a Nordic country','Page 7'],['Single-use container','59 g polypropylene, from an online product listing','Table 5; Appendix G',['inventory','impact']],['Reusable container','267 g: bowl 193 g, lid 31.5 g, rubbery seal 42.5 g. From reuse companies','Appendix G; Table 16',['inventory','impact']],['Return rate','90%, so 10 uses. Assumed by the authors','Table 5',['inventory','impact','interpret','change','limits','bags']],['What is counted and left out','Making to end of life; not the food or second uses','Table 7; page 43']]],
+['inventory',[['Truck from the factory','3,500 km. Assumed, a standard distance','Table 5'],['Customer\'s trip','5 km: 62% by car, 5% by van, 33% on foot or similar. In a car, a container takes 1.25 L of a 200 L trunk, or 0.6%. Assumed','Table 5; Appendix G'],['Rinse at home','By hand 30 Wh and 0.62 L; dishwasher 20 Wh and 0.17 L; none. Amounts published; a third each is assumed','Table 11; Table 17'],['Restaurant dishwasher','77 Wh and 0.144 L per kg of container. Published','Appendix G'],['Dish soap','By hand 0.34 g; dishwasher 0.19 g; restaurant 0.08 g. Published','Table 11'],['End of life','27.63% recycled, 72.38% burned. Official statistics','Appendix G']]],
+['impact',[['Carbon per meal','Single-use 263 g and reusable 147 g CO₂e','Table 13',['interpret','change','limits']],['Results by stage, single-use then reusable',STAGES.map(([n,s,r])=>`${n}: ${co2(s)} and ${co2(r)}`).join('<br>'),'Tables 34 and 35, some rows joined'],['Other impacts','Land use 27% higher, water scarcity 6% higher for reusable','Table 13']]],
+['interpret',[['Break-even','81% returned, 6 uses','Table 19',['limits','bags']]]],
+['change',[['Sensitivity tests, single-use then reusable',TESTS.map(([n,s,r])=>`${n}: ${co2(s)} and ${co2(r)}`).join('<br>'),'Table 39']]],
+['limits',[['Who reviewed it','Tomas Ekvall, adjunct professor at Chalmers University of Technology','Appendix N'],['The authors\' warning about exact numbers','Quoted in the step','Page 100'],['What the reviewer doubted','Summarized in the step','Appendix N']]],
+['bags',[['Functional unit','One shipment of clothes, up to 21 L, in a Nordic country','Page 7'],['Weight','Single-use plastic 12 g, single-use paper 65 g, reusable plastic 118 g','Table 20'],['Return rate','75%, so 4 uses. Assumed by the authors','Table 21'],['Carbon per shipment',BAGS.map(([n,v])=>`${n}: ${co2(v)}`).join('<br>')+'<br>All in CO₂e, at 75% returned','Tables 14 and 15'],['Carbon if 90% come back',`Reusable: ${co2(BAGS[2][3])} CO₂e. Single-use plastic is lower on every other impact except water scarcity`,'Table 40'],['Break-even for reusable','Against plastic: 11 uses, 90% returned. Against paper: 6 uses, 82% returned','Table 23'],['Other impacts','Single-use plastic is lower than reusable on all 13. Single-use paper is higher than reusable on 8','Tables 14 and 15']]]];
+const num=id=>steps.findIndex(x=>x[0]===id)+1,list=a=>a.length>1?`steps ${a.slice(0,-1).join(', ')} and ${a.at(-1)}`:`step ${a[0]}`;
+$('#amt').innerHTML=SOURCES.map(([id,rows])=>`<tr class="stage" id="src-${id}"><th colspan="3" scope="colgroup"><a href="#${id}">Step ${num(id)}: ${steps[num(id)-1][1]}</a></th></tr>`+rows.map(([n,f,w,also])=>`<tr><td><strong>${n}</strong>${also?`<br><span class="note">Also in ${list(also.map(num))}</span>`:''}</td><td>${f}</td><td>${w}</td></tr>`).join('')).join('');
+$('#dots').innerHTML=steps.map(([id,t],i)=>`<li><a href="#${id}" title="${t}" aria-label="Step ${i+1}: ${t}"></a></li>`).join('');
+let at=0;
+const go=first=>{let t=document.getElementById(location.hash.slice(1)),s=t&&t.closest('main>section,body>footer');if(!s)t=s=$('#question');
+const src=s.id==='sources';if(!src)at=steps.findIndex(x=>x[0]===s.id);
+$$('main>.on,footer.on').forEach(e=>e.classList.remove('on'));s.classList.add('on');
+$('#where').textContent=src?'Sources':`${at+1} of ${steps.length}: ${steps[at][1]}`;
+$$('#dots a').forEach((a,i)=>{a.className=i<at?'done':'';!src&&i===at?a.setAttribute('aria-current','step'):a.removeAttribute('aria-current')});
+src?$('#prog>a').setAttribute('aria-current','page'):$('#prog>a').removeAttribute('aria-current');
+const link=(a,i,say)=>{a.style.visibility=steps[i]?'':'hidden';if(steps[i]){a.href='#'+steps[i][0];a.textContent=say}};
+link($('#prev'),src?-1:at-1,'Back');src?link($('#fwd'),0,'Back to the lesson'):link($('#fwd'),at+1,at<steps.length-1?'Next: '+steps[at+1][1].toLowerCase():'');
+for(let d=t.closest('details');d;d=d.parentElement.closest('details'))d.open=true;
+t===s?scrollTo({top:0,behavior:'instant'}):t.scrollIntoView({behavior:'instant'});if(first)return;
+const title=s.querySelector('h1');title.tabIndex=-1;title.focus({preventScroll:true})};
+$('.skip').onclick=e=>{e.preventDefault();$('#main').focus();$('#main').scrollIntoView()};
+addEventListener('hashchange',()=>go());go(true);addEventListener('load',()=>go(true)); // again after the browser's own jump to the link
+}
+</script>
+</body>
+</html>
