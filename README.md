@@ -2,7 +2,7 @@
 
 **[Start the lesson](https://add0794.github.io/lca-introduction/)** (10 steps, about 30 minutes)
 
-Made by Alex Dubro, sustainability consultant.
+Made by [Alex Dubro](https://www.linkedin.com/in/alexdubro/), sustainability consultant.
 
 You run a restaurant. Should you switch to reusable containers? Find out using life cycle assessment (LCA), with numbers from a real study. You don't need to know anything about LCA.
 
