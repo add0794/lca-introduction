@@ -6,12 +6,12 @@
 <title>Is reusable really better? (teaching example)</title>
 <meta name="description" content="A teaching example of life cycle assessment comparing reusable and single-use takeaway containers, based on a published Nordic study.">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#17130f);--ink:light-dark(#1b1a1e,#f6f1ee);--soft:light-dark(#5b5860,#c0b8b6);--tint:light-dark(#f3f1f4,#25201e);--line:light-dark(#85808a,#8d8583);--red:light-dark(#c8102e,#ff7383);--blue:light-dark(#1546c0,#8fb0ff);--on:light-dark(#fff,#17130f)}
+:root{--side:max(5vw,16px,50% - 540px);color-scheme:light dark;--bg:light-dark(#fff,#17130f);--ink:light-dark(#1b1a1e,#f6f1ee);--soft:light-dark(#5b5860,#c0b8b6);--tint:light-dark(#f3f1f4,#25201e);--line:light-dark(#85808a,#8d8583);--red:light-dark(#c8102e,#ff7383);--blue:light-dark(#1546c0,#8fb0ff);--on:light-dark(#fff,#17130f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:96px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Avenir Next",Avenir,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-x:clip}
-section,body>footer{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+section,body>footer{padding:clamp(36px,5vw,72px) var(--side)}
 section>*,body>footer>*{max-width:1080px;margin-inline:auto}
 h1,h2{line-height:1.08;margin-block:0 16px;text-wrap:balance}h1{font-size:clamp(30px,4.6vw,46px)}h2{font-size:22px;line-height:1.25;margin-bottom:8px}
 h3{font-size:20px;line-height:1.25;margin:0 0 6px}
@@ -22,8 +22,8 @@ header{position:sticky;top:0;z-index:2;border-bottom:1px solid var(--line)}
 main>section,body>footer{display:none}main>section.on,body>footer.on{display:block}
 .ours{margin-block:18px!important}
 .eg{display:inline-block;border:2px solid var(--ink);font-weight:700;font-size:15px;padding:2px 8px;border-radius:6px;margin:0 0 12px}
-#prog{background:var(--bg);display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;padding:8px max(5vw,16px);font-size:15px}#prog>a{padding:6px 0;color:var(--ink)}#prog>a[aria-current]{font-weight:700}#dots{flex:1;display:flex;list-style:none;margin:0;padding:0}#dots li{flex:1;margin:0}#dots a{display:block;padding:12px 2px}#dots a:before{content:"";display:block;height:8px;border-radius:4px;border:1px solid var(--line)}#dots .done:before{background:var(--blue);border-color:var(--blue)}#dots [aria-current]:before{background:var(--ink);border-color:var(--ink)}#dots a:hover:before{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
-h1:focus,#quiz legend:focus,#result h2:focus,main:focus{outline:0}#go{padding:0 max(5vw,16px) 48px}#go>div{max-width:1080px;margin:auto;display:flex;justify-content:space-between;gap:12px}#go .back{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+#prog{background:var(--bg);display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;padding:8px var(--side);font-size:15px}#prog>a{padding:6px 0;color:var(--ink)}#prog>a[aria-current]{font-weight:700}#dots{flex:1;display:flex;list-style:none;margin:0;padding:0}#dots li{flex:1;margin:0}#dots a{display:block;padding:12px 2px}#dots a:before{content:"";display:block;height:8px;border-radius:4px;border:1px solid var(--line)}#dots .done:before{background:var(--blue);border-color:var(--blue)}#dots [aria-current]:before{background:var(--ink);border-color:var(--ink)}#dots a:hover:before{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+h1:focus,#quiz legend:focus,#result h2:focus,main:focus{outline:0}#go{padding:0 var(--side) 48px}#go>div{max-width:1080px;margin:auto;display:flex;justify-content:space-between;gap:12px}#go .back{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
 .fact{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}.fact div{background:var(--tint);border-radius:12px;padding:16px;font-size:16px;line-height:1.4}.fact strong{display:block;font-size:18px}
 #detail{margin-top:14px}.key1,.key2{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:5px;background:var(--ink)}.key2{background:var(--blue)}.slide{display:block;font-weight:600;margin-bottom:8px}
 .tags{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,3vw,40px);margin-block:22px}
@@ -340,7 +340,7 @@ details .fact{margin-bottom:16px}
 <p>Each figure is listed under the step that first uses it. Steps 1, 9 and 10 add no new figures.</p>
 <div class="scroll"><table><thead><tr><th>Value</th><th>Figure</th><th>Where in the report</th></tr></thead><tbody id="amt"></tbody></table></div>
 <p class="note" style="margin-top:18px">Standards: ISO 14040 and ISO 14044 (LCA), <a href="https://www.iso.org/standard/71206.html">ISO 14067</a> (PCF).</p>
-<p class="note">Version 0.39.3</p>
+<p class="note">Version 0.39.4</p>
 </footer>
 <div id="sheet"></div>
 

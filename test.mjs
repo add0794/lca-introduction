@@ -152,3 +152,6 @@ test('the lesson and README contain no private names',{skip:!existsSync(names)&&
   const text=['index.html','README.md','test.mjs'].map(f=>readFileSync(new URL(f,import.meta.url),'utf8')).join('\n').toLowerCase();
   assert.deepEqual(list.filter(n=>text.includes(n)),[]);
 });
+test('the header, steps, Sources and buttons share one set of side margins',()=>{
+  assert.match(html,/--side:max\(5vw,16px,50% - 540px\)/);assert.equal(html.match(/var\(--side\)/g).length,3);
+});
