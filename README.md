@@ -22,6 +22,4 @@ This is an adaptation of an original work by the Nordic Council of Ministers. Re
 
 ## License
 
-Copyright 2026 Alex Dubro.
-
 This lesson's code and original text are under the [Apache License 2.0](LICENSE). The study's amounts and results stay under CC BY 4.0, so credit the study if you reuse them.
