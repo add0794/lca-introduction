@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Is reusable really better? (teaching example)</title>
 <meta name="description" content="A teaching example of life cycle assessment comparing reusable and single-use takeaway containers, based on a published Nordic study.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Should you switch to reusable containers?">
+<meta property="og:description" content="Learn life cycle assessment in 10 steps, with a teaching example based on a published Nordic study.">
+<meta property="og:url" content="https://add0794.github.io/lca-introduction/">
+<meta property="og:image" content="https://add0794.github.io/lca-introduction/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A single-use container next to a reusable container">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 :root{--side:max(5vw,16px,50% - 540px);color-scheme:light dark;--bg:light-dark(#fff,#17130f);--ink:light-dark(#1b1a1e,#f6f1ee);--soft:light-dark(#5b5860,#c0b8b6);--tint:light-dark(#f3f1f4,#25201e);--line:light-dark(#85808a,#8d8583);--red:light-dark(#c8102e,#ff7383);--blue:light-dark(#1546c0,#8fb0ff);--on:light-dark(#fff,#17130f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -78,9 +87,9 @@ details{border:2px solid var(--line);border-radius:10px;padding:0 16px;margin-bl
 #by{max-width:none;margin:0;padding:0 var(--side) 32px;font-size:15px;color:var(--soft)}#go:has(~.on){padding-block:24px 0}body>footer.on{padding-top:24px}
 details .fact{margin-bottom:16px}
 .you{background:var(--tint);border-radius:12px;padding:12px 16px}
-#amt .note{font-size:13px}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:left;padding:9px 10px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+#amt .note{font-size:14px}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:left;padding:9px 10px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
 @media(max-width:700px){.ic{min-height:0}svg{height:250px}#verdict{min-height:2.5em;margin-bottom:0}}
-@media(max-width:480px){#dots{order:3;flex:1 0 100%}#where{flex:1}.sen{grid-template-columns:minmax(0,1fr)}.tag em{font-size:14px;padding:8px 10px;margin-inline:6px}.sum{gap:4px 6px}.sum span{font-size:13px}table{font-size:13px}.inv{font-size:14px}.inv b{font-size:16px}.inv thead .r,.inv thead .b{font-size:14px}.inv td,.inv th{padding-right:8px;overflow-wrap:break-word}.wide,#inv tr:not(.stage)>:last-child{display:none}.inv .src{display:block;font-size:13px}#inv thead th:first-child{width:44%}#inv thead th:nth-child(2),#inv thead th:nth-child(3){width:28%}#bagUses thead th:first-child{width:29%}#bagUses thead th:last-child{width:29%}}
+@media(max-width:480px){#dots{order:3;flex:1 0 100%}#where{flex:1}.sen{grid-template-columns:minmax(0,1fr)}.tag em{font-size:14px;padding:8px 10px;margin-inline:6px}.sum{gap:4px 6px}.sum span{font-size:14px}table{font-size:14px}.inv{font-size:14px}.inv b{font-size:16px}.inv thead .r,.inv thead .b{font-size:14px}.inv td,.inv th{padding-right:8px;overflow-wrap:break-word}.wide,#inv tr:not(.stage)>:last-child{display:none}.inv .src{display:block}#inv thead th:first-child{width:44%}#inv thead th:nth-child(2),#inv thead th:nth-child(3){width:28%}#bagUses thead th:first-child{width:29%}#bagUses thead th:last-child{width:29%}}
 @media print{:root,:root[data-theme]{color-scheme:light}header{position:static!important}.sheet>:not(#sheet){display:none!important}.sheet #sheet{display:block;font-size:11pt;line-height:1.35}#sheet h1{font-size:22pt;margin-bottom:6pt}#sheet h2{font-size:14pt;margin:12pt 0 4pt}#sheet p,#sheet li{margin:0 0 3pt;max-width:none}#sheet table{font-size:10pt}#sheet td{height:30pt}#sheet .warn{border:2pt solid #1b1a1e;padding:6pt}@page{margin:14mm}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -110,11 +119,11 @@ details .fact{margin-bottom:16px}
 <h1>First, make the comparison fair</h1>
 <p class="you"><strong>Your restaurant:</strong> you put one of each container on the scale. The reusable one is far heavier. Does it lose?</p>
 <p class="def"><span><strong>Goal and scope:</strong> deciding what to ask and what to count, before you measure anything.</span></p>
-<p><span>One reusable container takes 267 g of plastic, and one single-use container takes 59 g. But the reusable one is used about ten times. So compare ten meals with ten meals.</span></p>
+<p><span>One reusable container takes 267 g of plastic, and one single-use container takes 59 g. The study assumes 90% come back each time. So 1 in 10 is lost, and each one is used about ten times. That means you should compare ten meals with ten meals.</span></p>
 <div class="ten"><div><div class="ic r" aria-hidden="true"><svg viewBox="0 0 24 18"><path d="M3 6h18l-2 9H5zM2 6l2-3h16l2 3z"/></svg><svg viewBox="0 0 24 18"><path d="M3 6h18l-2 9H5zM2 6l2-3h16l2 3z"/></svg><svg viewBox="0 0 24 18"><path d="M3 6h18l-2 9H5zM2 6l2-3h16l2 3z"/></svg><svg viewBox="0 0 24 18"><path d="M3 6h18l-2 9H5zM2 6l2-3h16l2 3z"/></svg><svg viewBox="0 0 24 18"><path d="M3 6h18l-2 9H5zM2 6l2-3h16l2 3z"/></svg><svg viewBox="0 0 24 18"><path d="M3 6h18l-2 9H5zM2 6l2-3h16l2 3z"/></svg><svg viewBox="0 0 24 18"><path d="M3 6h18l-2 9H5zM2 6l2-3h16l2 3z"/></svg><svg viewBox="0 0 24 18"><path d="M3 6h18l-2 9H5zM2 6l2-3h16l2 3z"/></svg><svg viewBox="0 0 24 18"><path d="M3 6h18l-2 9H5zM2 6l2-3h16l2 3z"/></svg><svg viewBox="0 0 24 18"><path d="M3 6h18l-2 9H5zM2 6l2-3h16l2 3z"/></svg></div><p><strong>10 single-use containers</strong><br>10 × 59 g = 590 g of plastic</p><p class="per"><strong>For one meal:</strong> 59 g of plastic</p></div>
 <div><div class="ic b" aria-hidden="true"><svg viewBox="0 0 24 18"><path stroke-width="2.4" d="M4 7h16l-1 8H5zM2.5 3h19v4h-19z"/></svg></div><p><strong>1 reusable container, washed after each meal</strong><br>1 × 267 g = 267 g of plastic</p><p class="per"><strong>For one meal:</strong> 267 g ÷ 10 meals = about 27 g, plus one wash</p></div></div>
 <p><strong>Reusable uses less than half the plastic.</strong></p>
-<div class="key"><p><strong>Functional unit:</strong> the job both products do. Here, <strong>one meal carried once</strong>. Every number from here on is for one meal.</p>
+<div class="key"><p><strong>Functional unit:</strong> the job both products do. Here, <strong>one meal carried once</strong>. Every container result from here on is for one meal.</p>
 <p><strong>Goal:</strong> find out what makes reusable packaging better or worse for the environment. The study was written for the public, companies and authorities in the Nordic countries.</p></div>
 <h2 class="gap">What is counted?</h2>
 <p><span>Next, the study draws a line around what it counts. That line is called the <strong>system boundary</strong>.</span></p>
@@ -149,7 +158,7 @@ details .fact{margin-bottom:16px}
 <tr><th scope="row">Meals per container</th><td><b>1</b></td><td><b>10</b></td><td>Assumed</td></tr>
 <tr><th scope="row">Plastic</th><td><b>59 g</b></td><td><b>26.7 g</b><small>267 g ÷ 10 meals</small></td><td>Published, part from companies</td></tr>
 <tr class="stage"><th colspan="4" scope="colgroup">Delivery</th></tr>
-<tr><th scope="row">Truck, 3,500 km</th><td><b>59 g</b></td><td><b>26.7 g</b></td><td>Assumed</td></tr>
+<tr><th scope="row">Truck, 3,500 km</th><td><b>59 g</b> carried</td><td><b>26.7 g</b> carried</td><td>Assumed</td></tr>
 <tr class="stage"><th colspan="4" scope="colgroup">Use</th></tr>
 <tr><th scope="row">5 km trips</th><td><b>1</b> trip, shared</td><td><b>2</b> trips, shared<small>there and back</small></td><td>Assumed</td></tr>
 <tr><th scope="row">Rinse at home</th><td>None</td><td><b>17 Wh</b><small>and 0.26 L of water</small></td><td>Published, part assumed</td></tr>
@@ -161,7 +170,7 @@ details .fact{margin-bottom:16px}
 <tr><th scope="row">Weight check</th><td>= 59 g</td><td>= 26.7 g</td><td>Adds up</td></tr>
 </tbody></table>
 <p style="margin-top:18px"><span><strong>Only one amount came straight from the companies.</strong> The rest were published or assumed, so an LCA has to test how much they matter. That comes in step 6. <a href="#src-inventory">See each source</a>.</span></p>
-<p class="note"><strong>Shared</strong> means the container only counts for its part of the trip. It fills 0.6% of the trunk.</p>
+<p class="note"><strong>Shared</strong> means the container only counts for its part of the trip. It fills 0.6% of the trunk. <strong>Wh</strong> (watt-hours) measures electricity.</p>
 <h2 class="gap">Your turn: a T-shirt</h2>
 <p>Three of these belong in a T-shirt's inventory. Can you find them?</p>
 <div class="opts three" id="shirt" role="group" aria-label="T-shirt inventory"></div>
@@ -242,7 +251,7 @@ details .fact{margin-bottom:16px}
 <p class="phase">Phase 4 of 4: Interpretation, continued</p>
 <h1>So, should you switch?</h1>
 <p class="big">On carbon, yes, if enough containers come back.</p>
-<div class="fact"><div><strong>The result</strong>Reusable causes 44% less carbon per meal, if 90% come back.</div><div><strong>What decides it</strong>The return rate. Below 81%, single-use wins.</div><div><strong>What to do</strong>Try it with a few customers and count how many come back. Then decide.</div></div>
+<div class="fact"><div><strong>The result</strong>Reusable causes 44% less carbon per meal, if 90% come back. It did better on 11 of 13 impacts, but worse on land use and water.</div><div><strong>What decides it</strong>The return rate. Below 81%, single-use wins.</div><div><strong>What to do</strong>Try it with a few customers and count how many come back. Then decide.</div></div>
 <h2 class="gap">How far can you trust this?</h2>
 <p class="big">Trust what drives the result. Don't rely on the exact numbers.</p>
 <blockquote>The study's own authors say its exact numbers "should not be the primary foundation for decision-making."<footer>LCA on reuse of packaging in the Nordics, page 100</footer></blockquote>
@@ -340,7 +349,7 @@ details .fact{margin-bottom:16px}
 <p>Each figure is listed under the step that first uses it. Steps 1, 9 and 10 add no new figures.</p>
 <div class="scroll"><table><thead><tr><th>Value</th><th>Figure</th><th>Where in the report</th></tr></thead><tbody id="amt"></tbody></table></div>
 <p class="note" style="margin-top:18px">Standards: ISO 14040 and ISO 14044 (LCA), <a href="https://www.iso.org/standard/71206.html">ISO 14067</a> (PCF).</p>
-<p class="note">Version 0.40.1</p>
+<p class="note">Version 0.41.0</p>
 </footer>
 <p id="by">Made by <a href="https://www.linkedin.com/in/alexdubro/" target="_blank" rel="noopener">Alex Dubro</a></p>
 <div id="sheet"></div>
@@ -404,7 +413,7 @@ function draw(){
   $('#verdict').textContent=gap<1?'Break-even. Both cause about the same carbon.':r<single?`Reusable wins, with ${gap}% less carbon per meal.`:`Single-use wins. Reusable causes ${gap}% more carbon per meal.`;
   $$('#try .opt').forEach(b=>b.setAttribute('aria-pressed',b.dataset.b===$('#back').value));
   $('#recall').textContent=guess&&`You guessed ${guess==='r'?'reusable':'single-use'}. At this return rate, ${gap<1?'it\'s too close to call':(guess==='r')===(r<single)?'you\'d be right':'you\'d be wrong'}.`;
-  $('#split').innerHTML=pair(single,r,reusable(.5)).replace(/background:var\(--blue\)/,`background:linear-gradient(90deg,var(--ink) ${every/r*100}%,var(--blue) 0)`);
+  $('#split').innerHTML=pair(single,r,reusable(.5)).replace(/background:var\(--blue\)/,`background:linear-gradient(90deg,var(--ink) ${every/r*100}%,var(--bg) 0 calc(${every/r*100}% + 2px),var(--blue) 0)`);
   $('#detail').innerHTML=`At ${$('#back').value}% returned, a container carries about ${meals(back)}. For each meal, that is <b class="key1"></b>${every} g for washing and trips, plus <b class="key2"></b>${Math.round(r)-every} g for its share of everything else.`;
   const s=$('#chart'),W=s.clientWidth||320,H=s.clientHeight||340,L=48,R=12,T=28,B=46,MIN=.5,top=reusable(MIN)*1.08;
   const x=v=>L+(v-MIN)/(1-MIN)*(W-L-R),y=v=>H-B-v/top*(H-T-B),cx=x(breakEven),cy=y(single);
